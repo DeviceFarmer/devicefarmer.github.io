@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+ <title>Device Farmer</title>
+ <link href="https://devicefarmer.github.io/atom.xml" rel="self"/>
+ <link href="https://devicefarmer.github.io/"/>
+ <updated>2020-07-11T14:53:12+02:00</updated>
+ <id>https://devicefarmer.github.io</id>
+ <author>
+   <name></name>
+   <email></email>
+ </author>
+
+ 
+ <entry>
+   <title>Open STF superseded by Device Farmer</title>
+   <link href="https://devicefarmer.github.io/2020/07/11/rebranding"/>
+   <updated>2020-07-11T01:36:24+02:00</updated>
+   <id>https://devicefarmer.github.io/2020/07/11/rebranding</id>
+   <content type="html">&lt;p&gt;Active development of Open STF project has been moved to Device Farmer.&lt;/p&gt;
+
+&lt;p&gt;Check out the &lt;a href=&quot;https://github.com/DeviceFarmer/stf#devicefarmer-vs-openstf-faq&quot;&gt;readme&lt;/a&gt; for more info.&lt;/p&gt;
+
+</content>
+ </entry>
+ 
+
+</feed>
