@@ -1,0 +1,64 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { withBase } from '../../lib/base';
+import { getReleases, LEGACY_POSTS } from '../../lib/news';
+
+const releases = getReleases();
+const formatDate = (iso: string) =>
+  new Date(iso).toISOString().slice(0, 10);
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'News & Release Notes',
+    description: 'DeviceFarmer STF releases and project announcements.',
+    editUrl: false,
+  }}
+>
+  <p>
+    Release notes synced from{' '}
+    <a href="https://github.com/DeviceFarmer/stf/releases">DeviceFarmer/stf GitHub Releases</a>{' '}
+    alongside project announcements. Subscribe via <a href={withBase('/atom.xml')}>Atom (atom.xml)</a> or{' '}
+    <a href={withBase('/feed.json')}>JSON Feed (feed.json)</a>.
+  </p>
+
+  <h2>STF Releases</h2>
+
+  {
+    releases.map((rel) => {
+      const anchorId = rel.tag.replace(/[^a-zA-Z0-9._-]/g, '-');
+      return (
+        <article class="df-release" id={anchorId}>
+          <div class="df-release__header">
+            <h3>
+              <a href={rel.url}>STF {rel.name}</a>
+            </h3>
+            <span class="df-release__meta">
+              <time datetime={rel.publishedAt}>{formatDate(rel.publishedAt)}</time> ·{' '}
+              <a href={rel.url}>GitHub release ↗</a>
+            </span>
+          </div>
+          <div set:html={rel.html} />
+        </article>
+      );
+    })
+  }
+
+  <h2>Project Announcements</h2>
+
+  {
+    LEGACY_POSTS.map((post) => (
+      <article class="df-release">
+        <div class="df-release__header">
+          <h3>
+            <a href={withBase('/2020/07/10/rebranding/')}>{post.title}</a>
+          </h3>
+          <span class="df-release__meta">
+            <time datetime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+          </span>
+        </div>
+        <div set:html={post.contentHtml} />
+      </article>
+    ))
+  }
+</StarlightPage>

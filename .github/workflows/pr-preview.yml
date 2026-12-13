@@ -1,0 +1,174 @@
+name: PR Build & Preview
+
+on:
+  pull_request:
+    branches:
+      - master
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - closed
+
+jobs:
+  build-check:
+    name: Build & verify PR
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout PR branch
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build with PR preview base path
+        env:
+          BASE_PATH: /pr-preview/pr-${{ github.event.pull_request.number }}/
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm run build
+          touch dist/.nojekyll
+
+      - name: Verify PR preview dist (all links stay under /pr-preview/pr-N/)
+        env:
+          BASE_PATH: /pr-preview/pr-${{ github.event.pull_request.number }}/
+        run: node scripts/verify-dist.mjs
+
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: pr-preview-dist
+          path: dist/
+          include-hidden-files: true
+          retention-days: 5
+
+  preview:
+    name: Publish / clean up PR preview
+    if: >-
+      always() &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.action == 'closed' || needs.build-check.result == 'success')
+    needs: [build-check]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      deployments: write
+    concurrency:
+      group: gh-pages-deploy
+      cancel-in-progress: false
+    steps:
+      - name: Download built preview artifact
+        if: github.event.action != 'closed'
+        uses: actions/download-artifact@v8
+        with:
+          name: pr-preview-dist
+          path: ./preview-dist/
+
+      - name: Publish or remove preview on gh-pages and comment on PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          EVENT_ACTION: ${{ github.event.action }}
+        run: |
+          set -euo pipefail
+
+          PREVIEW_URL="https://devicefarmer.github.io/pr-preview/pr-${PR_NUMBER}/"
+          MARKER="<!-- df-pr-preview -->"
+          SHORT_SHA="${HEAD_SHA::7}"
+
+          git clone --depth 1 --branch gh-pages \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            gh-pages-work
+          git -C gh-pages-work config user.name 'github-actions[bot]'
+          git -C gh-pages-work config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          upsert_comment() {
+            local body="$1"
+            local comment_id
+            comment_id=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments?per_page=100" \
+              --jq ".[] | select(.body | contains(\"${MARKER}\")) | .id" | head -n 1 || true)
+            if [ -n "${comment_id}" ]; then
+              gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${comment_id}" \
+                -f body="${body}" >/dev/null
+            else
+              gh api -X POST "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" \
+                -f body="${body}" >/dev/null
+            fi
+          }
+
+          if [ "${EVENT_ACTION}" = "closed" ]; then
+            rm -rf "gh-pages-work/pr-preview/pr-${PR_NUMBER}"
+            git -C gh-pages-work add -A
+            if ! git -C gh-pages-work diff --cached --quiet; then
+              git -C gh-pages-work commit -m "chore(preview): remove preview for PR #${PR_NUMBER}"
+              git -C gh-pages-work push origin gh-pages
+            fi
+            CLOSED_MSG=$(printf '%s\n' \
+              "${MARKER}" \
+              "🧹 **PR Preview removed** — PR #${PR_NUMBER} is closed, so \`/pr-preview/pr-${PR_NUMBER}/\` has been cleaned up from \`gh-pages\`.")
+            upsert_comment "${CLOSED_MSG}"
+            exit 0
+          fi
+
+          rm -rf "gh-pages-work/pr-preview/pr-${PR_NUMBER}"
+          mkdir -p "gh-pages-work/pr-preview/pr-${PR_NUMBER}"
+          cp -R preview-dist/. "gh-pages-work/pr-preview/pr-${PR_NUMBER}/"
+          touch gh-pages-work/.nojekyll
+
+          git -C gh-pages-work add -A
+          if ! git -C gh-pages-work diff --cached --quiet; then
+            git -C gh-pages-work commit -m "chore(preview): deploy preview for PR #${PR_NUMBER} (${SHORT_SHA})"
+            git -C gh-pages-work push origin gh-pages
+
+            # Wait up to ~60s for GitHub Pages to build the pushed commit
+            for _ in $(seq 1 20); do
+              sleep 3
+              STATUS=$(gh api "repos/${GITHUB_REPOSITORY}/pages/builds/latest" --jq '.status' 2>/dev/null || echo "")
+              if [ "${STATUS}" = "built" ]; then
+                break
+              fi
+            done
+          fi
+
+          # Record GitHub Deployment so a "View deployment" link appears in the PR checks area
+          DEPLOY_ID=$(gh api -X POST "repos/${GITHUB_REPOSITORY}/deployments" \
+            -f ref="${HEAD_SHA}" \
+            -f environment="pr-preview/pr-${PR_NUMBER}" \
+            -F transient_environment=true \
+            -F auto_merge=false \
+            -F required_contexts='[]' \
+            --jq '.id' || true)
+
+          if [ -n "${DEPLOY_ID}" ]; then
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/deployments/${DEPLOY_ID}/statuses" \
+              -f state=success \
+              -f environment_url="${PREVIEW_URL}" \
+              -f description="PR #${PR_NUMBER} preview live" >/dev/null || true
+          fi
+
+          COMMENT_BODY=$(printf '%s\n' \
+            "${MARKER}" \
+            "### 🚀 PR Preview Ready" \
+            "" \
+            "Built from commit \`${SHORT_SHA}\` and deployed to GitHub Pages:" \
+            "" \
+            "- **Home:** ${PREVIEW_URL}" \
+            "- **Quick start:** ${PREVIEW_URL}quick-start/" \
+            "- **Docs (H.264 screen):** ${PREVIEW_URL}docs/android-h264-screen/" \
+            "- **Ecosystem:** ${PREVIEW_URL}ecosystem/" \
+            "- **News & Releases:** ${PREVIEW_URL}news/" \
+            "- **Community & Support:** ${PREVIEW_URL}community/" \
+            "" \
+            "*(Automatically updated on new commits and removed when PR #${PR_NUMBER} closes.)*")
+          upsert_comment "${COMMENT_BODY}"

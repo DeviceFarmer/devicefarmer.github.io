@@ -1,0 +1,42 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { marked } from 'marked';
+import { withBase } from '../lib/base';
+
+const manifestPath = path.join(process.cwd(), 'src', 'data', 'stf-docs-manifest.generated.json');
+const manifest = fs.existsSync(manifestPath)
+  ? JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+  : { sponsors: [], donationMarkdown: '' };
+
+// Downgrade h2 -> h3 inside the embedded donation markdown so heading hierarchy stays clean
+const rawMd = (manifest.donationMarkdown || '').replace(/^##\s+/gm, '### ');
+const donationHtml = rawMd ? (marked.parse(rawMd, { async: false }) as string) : '';
+const hasHeadspinLogo = Array.isArray(manifest.sponsors)
+  ? manifest.sponsors.includes('/sponsors/headspin-wordmark-orange.png')
+  : false;
+---
+
+{
+  hasHeadspinLogo && (
+    <div class="df-sponsor-box">
+      <a href="https://www.headspin.io/" rel="noopener">
+        <img
+          src={withBase('/sponsors/headspin-wordmark-orange.png')}
+          alt="HeadSpin"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+    </div>
+  )
+}
+
+{
+  donationHtml && (
+    <section>
+      <h2 id="donation-transparency-report">Donation transparency report</h2>
+      <div set:html={donationHtml} />
+    </section>
+  )
+}

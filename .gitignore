@@ -1,7 +1,13 @@
-tmp
-*.rdb
-.env
-.sass-cache
+node_modules/
+dist/
+.astro/
+.cache/
+
+# Generated at build time from DeviceFarmer/stf and GitHub API
+src/content/docs/docs/
+src/data/*.generated.json
+src/data/*.generated.md
+public/docs/
+public/sponsors/
+
 .DS_Store
-.jekyll-cache
-.git
