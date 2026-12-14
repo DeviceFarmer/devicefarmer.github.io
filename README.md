@@ -32,4 +32,4 @@ Every pull request from a `DeviceFarmer/devicefarmer.github.io` branch builds wi
 
 ## License
 
-[MIT](LICENSE.md) (site template/source); synced STF documentation is licensed under [Apache-2.0](https://github.com/DeviceFarmer/stf/blob/master/LICENSE).
+[Apache-2.0](LICENSE), the same as [DeviceFarmer/stf](https://github.com/DeviceFarmer/stf/blob/master/LICENSE), whose synced documentation the site renders.
