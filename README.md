@@ -6,7 +6,7 @@ Built with [Astro](https://astro.build/) and [Starlight](https://starlight.astro
 
 ## Local development
 
-Requires Node.js 24+ and `git`.
+Requires Node.js 26+ and `git`.
 
 ```bash
 npm ci
