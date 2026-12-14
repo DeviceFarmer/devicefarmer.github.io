@@ -1,0 +1,48 @@
+---
+import { withBase } from '../lib/base';
+---
+
+<section class="df-hero" aria-labelledby="df-home-heading">
+  <div class="df-hero__content">
+    <div class="df-hero__eyebrow">DeviceFarmer · Open-source mobile lab</div>
+    <h1 id="df-home-heading" class="df-hero__title">
+      Control real Android &amp; iOS devices from a browser.
+    </h1>
+    <p class="df-hero__pitch">
+      Self-hosted, open-source device farm: stream low-latency screens, tunnel remote ADB,
+      and schedule Appium or REST API sessions across shared hardware.
+    </p>
+    <div class="df-hero__actions">
+      <a class="df-btn df-btn--primary" href={withBase('/quick-start/')}>Quick start</a>
+      <a class="df-btn" href={withBase('/docs/why/')}>Docs</a>
+      <a class="df-btn" href="https://github.com/DeviceFarmer/stf">GitHub</a>
+    </div>
+  </div>
+
+  <figure class="df-demo-frame">
+    <video
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="metadata"
+      width="960"
+      height="560"
+      poster={withBase('/demo/stf-browser-control-poster.svg')}
+      aria-label="STF browser control and remote ADB demonstration on an Android emulator"
+    >
+      <source src={withBase('/demo/stf-browser-control.webm')} type="video/webm" />
+      <source src={withBase('/demo/stf-browser-control.mp4')} type="video/mp4" />
+      <img
+        src={withBase('/demo/stf-browser-control-poster.svg')}
+        width="960"
+        height="560"
+        alt="STF browser control showing an Android emulator screen stream, remote ADB gateway command, and telemetry"
+      />
+    </video>
+    <figcaption class="df-demo-frame__caption">
+      <span>Browser H.264 control + remote ADB gateway (<code>stc</code>)</span>
+      <span>Self-hosted via Docker Compose</span>
+    </figcaption>
+  </figure>
+</section>

@@ -1,0 +1,76 @@
+---
+title: Quick start (5 minutes)
+description: Start a local STF instance with Docker Compose in five minutes and connect your first Android device or emulator.
+editUrl: false
+---
+
+Bring up a working STF stack on a single machine with **Docker Compose** in under five minutes.
+
+## Prerequisites
+
+- **Docker Engine** with **Docker Compose v2** (`docker compose version`)
+- `git` and `openssl`
+- Either a **Linux host** with a USB-connected Android device (USB debugging enabled), or **macOS / Windows / Linux** with an Android emulator
+
+## 1. Clone STF and generate `.env`
+
+```sh
+git clone --depth 1 https://github.com/DeviceFarmer/stf.git
+cd stf
+
+cat > .env <<EOF
+STF_SECRET=$(openssl rand -hex 32)
+STF_PUBLIC_IP=127.0.0.1
+STF_ADMIN_EMAIL=admin@example.org
+STF_ADMIN_NAME=administrator
+EOF
+```
+
+:::tip[Accessing STF from other machines on your LAN]
+Set `STF_PUBLIC_IP` to the host address reachable from teammates' browsers (for example `203.0.113.10`) instead of `127.0.0.1`. Keep `STF_SECRET` unchanged across restarts.
+:::
+
+## 2. Start the stack
+
+### Option A — Linux host with USB devices
+
+```sh
+docker compose up -d --wait
+```
+
+Any Android phone or tablet plugged into the host over USB with **USB debugging** enabled appears automatically once you accept the ADB authorization prompt on the device screen.
+
+### Option B — Android emulator or Docker Desktop (macOS / Windows)
+
+By default the provider watches local USB buses only. Add a `docker-compose.override.yaml` file to allow remote/emulator ADB connections, start Compose, and point the `adb` container at your emulator's ADB port:
+
+```sh
+cat > docker-compose.override.yaml <<'EOF'
+services:
+  provider:
+    environment:
+      STF_PROVIDER_ALLOW_REMOTE: "true"
+EOF
+
+docker compose up -d --wait
+docker compose exec adb adb connect host.docker.internal:5555
+```
+
+## 3. Sign in and control a device
+
+Open **`http://127.0.0.1:7100`** in your browser:
+
+1. Sign in with `administrator` and `admin@example.org` (the default Compose configuration runs mock authentication for local evaluation; matching `STF_ADMIN_NAME` + `STF_ADMIN_EMAIL` grants administrator access).
+2. Click **Use** next to an available device to stream its screen, send touch/keyboard events, upload APKs, inspect logs, or open an interactive shell.
+3. When finished, stop the containers without losing database state:
+
+```sh
+docker compose down
+```
+
+## Next steps
+
+- **[Production deployment & TLS](/docs/docker-compose/#production-settings)** — Add HTTPS termination, persistent `/root/.android` ADB keys, and systemd migration notes (see also the legacy [systemd unit reference](/docs/deployment/)).
+- **[Adding remote providers](/docs/docker-compose/#production-settings)** — Connect multiple USB device hosts (`adb` + `provider`) to a central STF server over `triproxy-dev`, or attach iPhones with the [Linux iOS provider](/docs/ios-provider/).
+- **[Authentication](/docs/deployment/#stf-authservice)** — Replace mock sign-in with OAuth 2.0, OpenID Connect, LDAP, or SAML 2.0 before exposing STF on an untrusted network.
+- **[Remote ADB & automation](/docs/adb-gateway/)** — Enable `--profile adb-gateway` for the `stc` CLI, or schedule Appium test runs with [`stf coordinator`](/docs/coordinator/).

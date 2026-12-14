@@ -1,0 +1,24 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { withBase } from '../../../../lib/base';
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Open STF superseded by Device Farmer',
+    description: 'Active development of Open STF project has been moved to Device Farmer.',
+    editUrl: false,
+  }}
+>
+  <p class="df-release__meta">
+    Published <time datetime="2020-07-10T23:36:24Z">2020-07-10</time> · Category: releases
+  </p>
+
+  <p>Active development of Open STF project has been moved to Device Farmer.</p>
+
+  <p>
+    Check out the{' '}
+    <a href="https://github.com/DeviceFarmer/stf#devicefarmer-vs-openstf-faq">readme</a> for more
+    info, or see recent releases on the <a href={withBase('/news/')}>News &amp; Release Notes</a> page.
+  </p>
+</StarlightPage>

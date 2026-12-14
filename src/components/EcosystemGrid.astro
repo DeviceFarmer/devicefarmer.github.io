@@ -1,0 +1,48 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface RepoEntry {
+  name: string;
+  url: string;
+  category: string;
+  summary: string;
+  stars: number;
+  language: string | null;
+}
+
+const genPath = path.join(process.cwd(), 'src', 'data', 'ecosystem.generated.json');
+const fallbackPath = path.join(process.cwd(), 'src', 'data', 'ecosystem.fallback.json');
+const raw = fs.readFileSync(fs.existsSync(genPath) ? genPath : fallbackPath, 'utf8');
+const repos: RepoEntry[] = JSON.parse(raw);
+
+const categories = Array.from(new Set(repos.map((r) => r.category)));
+---
+
+{
+  categories.map((category) => (
+    <section>
+      <h2>{category}</h2>
+      <div class="df-repo-grid not-content">
+        {repos
+          .filter((r) => r.category === category)
+          .map((repo) => (
+            <article class="df-card">
+              <div>
+                <h3>
+                  <span>{repo.name}</span>
+                  {repo.language && <span class="df-badge df-badge--muted">{repo.language}</span>}
+                </h3>
+                <p>{repo.summary}</p>
+              </div>
+              <div class="df-card__links">
+                <a href={repo.url}>
+                  DeviceFarmer/{repo.name} ↗
+                </a>
+              </div>
+            </article>
+          ))}
+      </div>
+    </section>
+  ))
+}

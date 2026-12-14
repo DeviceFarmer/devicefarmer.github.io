@@ -1,0 +1,152 @@
+[
+  {
+    "name": "stf",
+    "url": "https://github.com/DeviceFarmer/stf",
+    "category": "Core platform & CLI",
+    "order": 1,
+    "summary": "Self-hosted web platform for controlling, debugging, and automating real Android and iOS devices.",
+    "stars": 4725,
+    "pushedAt": "2026-12-12T11:30:22Z",
+    "language": "TypeScript"
+  },
+  {
+    "name": "stc",
+    "url": "https://github.com/DeviceFarmer/stc",
+    "category": "Core platform & CLI",
+    "order": 2,
+    "summary": "Command-line client for STF: token sign-in and remote ADB sessions through the STF ADB gateway.",
+    "stars": 0,
+    "pushedAt": "2026-12-10T11:19:04Z",
+    "language": "TypeScript"
+  },
+  {
+    "name": "homebrew-tap",
+    "url": "https://github.com/DeviceFarmer/homebrew-tap",
+    "category": "Core platform & CLI",
+    "order": 3,
+    "summary": "Official Homebrew tap (brew install devicefarmer/tap/stc) for DeviceFarmer command-line tools.",
+    "stars": 0,
+    "pushedAt": "2026-12-10T12:23:28Z",
+    "language": "Shell"
+  },
+  {
+    "name": "STFService.apk",
+    "url": "https://github.com/DeviceFarmer/STFService.apk",
+    "category": "Device agents & native bridges",
+    "order": 10,
+    "summary": "Companion Android agent APK that reports telemetry and executes device management actions for STF.",
+    "stars": 156,
+    "pushedAt": "2026-12-06T13:48:47Z",
+    "language": "Java"
+  },
+  {
+    "name": "minicap",
+    "url": "https://github.com/DeviceFarmer/minicap",
+    "category": "Device agents & native bridges",
+    "order": 11,
+    "summary": "Real-time native Android screen capture service over a local socket (JPEG stream fallback).",
+    "stars": 400,
+    "pushedAt": "2026-12-10T12:11:29Z",
+    "language": "C++"
+  },
+  {
+    "name": "minitouch",
+    "url": "https://github.com/DeviceFarmer/minitouch",
+    "category": "Device agents & native bridges",
+    "order": 12,
+    "summary": "Minimal native multitouch input producer for Android devices.",
+    "stars": 258,
+    "pushedAt": "2026-11-20T17:43:49Z",
+    "language": "C"
+  },
+  {
+    "name": "minirev",
+    "url": "https://github.com/DeviceFarmer/minirev",
+    "category": "Device agents & native bridges",
+    "order": 13,
+    "summary": "Minimal reverse port-forwarding daemon for Android versions and devices where adb reverse fails.",
+    "stars": 21,
+    "pushedAt": "2026-11-20T17:43:30Z",
+    "language": "C"
+  },
+  {
+    "name": "stf-device-db",
+    "url": "https://github.com/DeviceFarmer/stf-device-db",
+    "category": "Device agents & native bridges",
+    "order": 14,
+    "summary": "JSON database of smartphone, tablet, and wearable hardware metadata.",
+    "stars": 4,
+    "pushedAt": "2026-12-02T00:07:37Z",
+    "language": "JavaScript"
+  },
+  {
+    "name": "adbkit",
+    "url": "https://github.com/DeviceFarmer/adbkit",
+    "category": "Node.js ADB & container tooling",
+    "order": 20,
+    "summary": "Pure Node.js client implementation of the Android Debug Bridge (ADB) protocol.",
+    "stars": 311,
+    "pushedAt": "2026-12-03T23:23:30Z",
+    "language": "TypeScript"
+  },
+  {
+    "name": "adbkit-apkreader",
+    "url": "https://github.com/DeviceFarmer/adbkit-apkreader",
+    "category": "Node.js ADB & container tooling",
+    "order": 21,
+    "summary": "Node.js library for extracting manifest metadata, permissions, and resources from APK files.",
+    "stars": 14,
+    "pushedAt": "2026-12-10T13:19:40Z",
+    "language": "TypeScript"
+  },
+  {
+    "name": "adbkit-logcat",
+    "url": "https://github.com/DeviceFarmer/adbkit-logcat",
+    "category": "Node.js ADB & container tooling",
+    "order": 22,
+    "summary": "Streaming Node.js parser for Android binary and text logcat output.",
+    "stars": 17,
+    "pushedAt": "2026-12-10T12:20:27Z",
+    "language": "TypeScript"
+  },
+  {
+    "name": "adbkit-monkey",
+    "url": "https://github.com/DeviceFarmer/adbkit-monkey",
+    "category": "Node.js ADB & container tooling",
+    "order": 23,
+    "summary": "Node.js interface to the Android monkey input event tool.",
+    "stars": 11,
+    "pushedAt": "2026-12-10T23:23:37Z",
+    "language": "TypeScript"
+  },
+  {
+    "name": "docker-adb",
+    "url": "https://github.com/DeviceFarmer/docker-adb",
+    "category": "Node.js ADB & container tooling",
+    "order": 24,
+    "summary": "Containerized ADB server image (`devicefarmer/adb`) for Linux USB host providers.",
+    "stars": 36,
+    "pushedAt": "2026-12-06T22:32:23Z",
+    "language": "Shell"
+  },
+  {
+    "name": "docker-ambassador",
+    "url": "https://github.com/DeviceFarmer/docker-ambassador",
+    "category": "Node.js ADB & container tooling",
+    "order": 25,
+    "summary": "TCP proxy container (`devicefarmer/ambassador`) retained for legacy systemd STF deployments.",
+    "stars": 4,
+    "pushedAt": "2026-12-07T16:10:53Z",
+    "language": "Shell"
+  },
+  {
+    "name": "stf-syrup",
+    "url": "https://github.com/DeviceFarmer/stf-syrup",
+    "category": "Node.js ADB & container tooling",
+    "order": 26,
+    "summary": "Minimal Promise-based dependency injection micro-framework used across STF units.",
+    "stars": 1,
+    "pushedAt": "2026-12-09T09:16:52Z",
+    "language": "TypeScript"
+  }
+]
