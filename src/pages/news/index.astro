@@ -1,9 +1,10 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { withBase } from '../../lib/base';
-import { getReleases, LEGACY_POSTS } from '../../lib/news';
+import { getReleases, getUnreleased, LEGACY_POSTS } from '../../lib/news';
 
 const releases = getReleases();
+const unreleased = getUnreleased();
 const formatDate = (iso: string) =>
   new Date(iso).toISOString().slice(0, 10);
 ---
@@ -21,6 +22,52 @@ const formatDate = (iso: string) =>
     alongside project announcements. Subscribe via <a href={withBase('/atom.xml')}>Atom (atom.xml)</a> or{' '}
     <a href={withBase('/feed.json')}>JSON Feed (feed.json)</a>.
   </p>
+
+  {
+    unreleased?.releaseTag && (
+      <section id="unreleased">
+        <h2>Not released yet</h2>
+        <p>
+          The docs on this site follow the <code>{unreleased.branch}</code> branch of STF, so they can describe
+          changes that came after the latest release,{' '}
+          <a href={unreleased.releaseUrl ?? undefined}>{unreleased.releaseTag}</a>. Run STF from{' '}
+          <code>{unreleased.branch}</code> or wait for the next release to get them.
+        </p>
+        {unreleased.docs.length > 0 && (
+          <>
+            <p>Doc pages that changed since {unreleased.releaseTag}:</p>
+            <ul>
+              {unreleased.docs.map((doc) => (
+                <li>
+                  <a href={withBase(doc.route)}>{doc.title}</a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {unreleased.pulls && unreleased.pulls.length > 0 && (
+          <details>
+            <summary>
+              {unreleased.pulls.length} pull request{unreleased.pulls.length === 1 ? '' : 's'} merged since{' '}
+              {unreleased.releaseTag}
+            </summary>
+            <ul>
+              {unreleased.pulls.map((pr) => (
+                <li>
+                  {pr.title}{pr.author && ` by @${pr.author}`} in <a href={pr.url}>#{pr.number}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+        <p>
+          <a href={unreleased.compareUrl ?? undefined}>
+            Compare {unreleased.releaseTag}...{unreleased.branch} on GitHub ↗
+          </a>
+        </p>
+      </section>
+    )
+  }
 
   <h2>STF Releases</h2>
 

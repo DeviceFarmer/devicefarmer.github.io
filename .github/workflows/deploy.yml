@@ -5,8 +5,9 @@ on:
     branches:
       - master
   schedule:
-    # Weekly rebuild to pick up upstream DeviceFarmer/stf doc & repo updates
-    - cron: '17 3 * * 1'
+    # Daily rebuild, so the "Not released yet" list on /news/ and the ecosystem
+    # list stay fresh between the dispatches DeviceFarmer/stf sends
+    - cron: '17 3 * * *'
   repository_dispatch:
     types:
       - stf-release
@@ -48,7 +49,7 @@ jobs:
         env:
           BASE_PATH: /
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          STF_DOCS_REF: ${{ inputs.stf_docs_ref || github.event.client_payload.ref || 'master' }}
+          STF_DOCS_REF: ${{ inputs.stf_docs_ref || 'master' }}
         run: |
           npm run build
           touch dist/.nojekyll

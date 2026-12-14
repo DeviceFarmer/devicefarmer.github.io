@@ -93,3 +93,18 @@ export function getAllFeedEntries(): FeedEntry[] {
     (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
   );
 }
+
+export interface Unreleased {
+  branch: string;
+  releaseTag: string | null;
+  releaseUrl: string | null;
+  compareUrl: string | null;
+  pulls: { number: number; title: string; url: string; author: string | null; mergedAt: string }[] | null;
+  docs: { title: string; route: string }[];
+}
+
+/** What is on stf master but not released yet, written by scripts/sync-metadata.mjs. */
+export function getUnreleased(): Unreleased | null {
+  const genPath = path.join(process.cwd(), 'src', 'data', 'unreleased.generated.json');
+  return fs.existsSync(genPath) ? (JSON.parse(fs.readFileSync(genPath, 'utf8')) as Unreleased) : null;
+}

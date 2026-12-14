@@ -93,6 +93,48 @@ function ensureSparseCheckout() {
 }
 
 /**
+ * The highest vX.Y.Z tag of DeviceFarmer/stf, or null when there is none.
+ * Pre-release tags (v4.0.0-beta.1) are skipped.
+ */
+function findLatestReleaseTag() {
+  const out = runGit(['ls-remote', '--tags', '--refs', 'origin', 'refs/tags/v*'], CACHE_DIR);
+  const versions = out
+    .split('\n')
+    .map((line) => line.split('refs/tags/')[1])
+    .filter((tag) => /^v\d+\.\d+\.\d+$/.test(tag || ''))
+    .map((tag) => ({ tag, parts: tag.slice(1).split('.').map(Number) }))
+    .sort((a, b) => b.parts[0] - a.parts[0] || b.parts[1] - a.parts[1] || b.parts[2] - a.parts[2]);
+  return versions[0]?.tag || null;
+}
+
+/**
+ * Repo paths under doc/ and docker/compose/ that were added or changed after the
+ * latest release, so the pages built from them can say they may describe
+ * features that are not released yet. Compares trees only, so the blob:none
+ * clone fetches no extra blobs.
+ */
+function findUnreleasedPaths(releaseTag) {
+  if (!releaseTag) return new Set();
+  runGit(['fetch', '--depth', '1', '--filter=blob:none', 'origin', 'tag', releaseTag, '--no-tags'], CACHE_DIR);
+  const out = runGit(['diff', '--name-only', `refs/tags/${releaseTag}`, 'HEAD', '--', 'doc', 'docker/compose'], CACHE_DIR);
+  return new Set(out.split('\n').filter(Boolean));
+}
+
+function unreleasedNotice(entry, releaseTag) {
+  const releaseUrl = `https://github.com/DeviceFarmer/stf/releases/tag/${releaseTag}`;
+  const historyUrl = `https://github.com/DeviceFarmer/stf/commits/${STF_DOCS_REF}/${entry.sourcePath}`;
+  return [
+    ':::caution[Changed since the latest release]',
+    `These docs follow the \`${STF_DOCS_REF}\` branch of STF. This page changed after [${releaseTag}](${releaseUrl}), ` +
+      'so parts of it may describe features that are not released yet. ' +
+      `See [what is not released yet](/news/#unreleased) and [the page's history](${historyUrl}).`,
+    ':::',
+    '',
+    '',
+  ].join('\n');
+}
+
+/**
  * Convert GitHub-flavored alert blockquotes (> [!NOTE], > [!WARNING], etc.)
  * into Starlight aside blocks (:::note, :::caution, etc.), skipping fenced code blocks.
  */
@@ -207,6 +249,9 @@ function collectReferencedDocAssets(markdown, sourcePath, assetSet) {
 
 function main() {
   const commitSha = ensureSparseCheckout();
+  const latestReleaseTag = findLatestReleaseTag();
+  const unreleasedPaths = STF_DOCS_REF === latestReleaseTag ? new Set() : findUnreleasedPaths(latestReleaseTag);
+  console.log(`[sync:docs] Latest STF release: ${latestReleaseTag || 'none'}`);
 
   fs.rmSync(OUT_DOCS_DIR, { recursive: true, force: true });
   fs.rmSync(OUT_PUBLIC_DOCS_DIR, { recursive: true, force: true });
@@ -244,8 +289,9 @@ function main() {
       '',
     ].join('\n');
 
+    const unreleased = unreleasedPaths.has(entry.sourcePath);
     const outPath = path.join(OUT_DOCS_DIR, `${entry.slug}.md`);
-    fs.writeFileSync(outPath, frontmatter + body);
+    fs.writeFileSync(outPath, frontmatter + (unreleased ? unreleasedNotice(entry, latestReleaseTag) : '') + body);
 
     syncedDocs.push({
       slug: entry.slug,
@@ -253,6 +299,7 @@ function main() {
       sourcePath: entry.sourcePath,
       title: finalTitle,
       group: entry.group,
+      unreleased,
     });
   }
 
@@ -269,6 +316,7 @@ function main() {
   const manifest = {
     ref: STF_DOCS_REF,
     commitSha,
+    latestReleaseTag,
     syncedAt: new Date().toISOString(),
     docs: syncedDocs,
     copiedAssets: [...referencedAssets].sort(),

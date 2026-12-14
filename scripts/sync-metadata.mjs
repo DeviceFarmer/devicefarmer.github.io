@@ -12,6 +12,8 @@ const RELEASES_OUT = path.join(DATA_DIR, 'releases.generated.json');
 const RELEASES_FALLBACK = path.join(DATA_DIR, 'releases.fallback.json');
 const ECOSYSTEM_OUT = path.join(DATA_DIR, 'ecosystem.generated.json');
 const ECOSYSTEM_FALLBACK = path.join(DATA_DIR, 'ecosystem.fallback.json');
+const DOCS_MANIFEST = path.join(DATA_DIR, 'stf-docs-manifest.generated.json');
+const UNRELEASED_OUT = path.join(DATA_DIR, 'unreleased.generated.json');
 
 /**
  * Curated category ordering and crisp one-line summaries for known DeviceFarmer repos.
@@ -133,7 +135,7 @@ async function syncReleases() {
     if (fs.existsSync(RELEASES_FALLBACK)) {
       console.warn('[sync:meta] Using committed releases.fallback.json');
       fs.copyFileSync(RELEASES_FALLBACK, RELEASES_OUT);
-      return;
+      return JSON.parse(fs.readFileSync(RELEASES_FALLBACK, 'utf8'));
     }
     throw new Error('[sync:meta] Unable to fetch STF releases and no fallback file present.');
   }
@@ -149,6 +151,11 @@ async function syncReleases() {
       body: (r.body || '').trim(),
     }));
 
+  writeReleases(releases);
+  return releases;
+}
+
+function writeReleases(releases) {
   fs.writeFileSync(RELEASES_OUT, JSON.stringify(releases, null, 2) + '\n');
   if (!fs.existsSync(RELEASES_FALLBACK) || process.env.UPDATE_FALLBACK === '1') {
     fs.writeFileSync(RELEASES_FALLBACK, JSON.stringify(releases, null, 2) + '\n');
@@ -191,9 +198,65 @@ async function syncEcosystem() {
   console.log(`[sync:meta] Synced ${repos.length} active DeviceFarmer repositories.`);
 }
 
+/**
+ * What is on stf master but not in a release yet: the pull requests merged
+ * after the latest release, and the doc pages that changed since it (from the
+ * doc sync's manifest). Rendered at the top of /news/ only, not in the feeds,
+ * because it changes with every merge.
+ */
+async function syncUnreleased(releases) {
+  const manifest = fs.existsSync(DOCS_MANIFEST) ? JSON.parse(fs.readFileSync(DOCS_MANIFEST, 'utf8')) : {};
+  const tag = manifest.latestReleaseTag || releases.find((r) => !r.prerelease)?.tag;
+  const release = releases.find((r) => r.tag === tag);
+  const branch = manifest.ref && !/^v\d/.test(manifest.ref) ? manifest.ref : 'master';
+
+  let pulls = null;
+  if (release) {
+    const query = encodeURIComponent(
+      `repo:DeviceFarmer/stf is:pr is:merged base:${branch} merged:>${release.publishedAt}`,
+    );
+    pulls = [];
+    for (let page = 1; page <= 5; page++) {
+      const res = await fetchGithubJson(`search/issues?q=${query}&per_page=100&page=${page}`);
+      if (!Array.isArray(res?.items)) {
+        pulls = null;
+        break;
+      }
+      pulls.push(
+        ...res.items.map((pr) => ({
+          number: pr.number,
+          title: pr.title,
+          url: pr.html_url,
+          author: pr.user?.login || null,
+          mergedAt: pr.pull_request?.merged_at || pr.closed_at,
+        })),
+      );
+      if (res.items.length < 100) break;
+    }
+    pulls?.sort((a, b) => new Date(b.mergedAt).getTime() - new Date(a.mergedAt).getTime());
+  }
+  if (pulls === null) {
+    console.warn('[sync:meta] Could not list unreleased pull requests; /news/ will link to the comparison only.');
+  }
+
+  const unreleased = {
+    branch,
+    releaseTag: tag || null,
+    releaseUrl: release?.url || null,
+    compareUrl: tag ? `https://github.com/DeviceFarmer/stf/compare/${tag}...${branch}` : null,
+    pulls,
+    docs: (manifest.docs || [])
+      .filter((d) => d.unreleased && d.group)
+      .map((d) => ({ title: d.title, route: d.route })),
+  };
+  fs.writeFileSync(UNRELEASED_OUT, JSON.stringify(unreleased, null, 2) + '\n');
+  console.log(`[sync:meta] ${pulls ? pulls.length : 'Unknown number of'} pull requests merged since ${tag || 'no release'}.`);
+}
+
 async function main() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
-  await syncReleases();
+  const releases = await syncReleases();
+  await syncUnreleased(releases);
   await syncEcosystem();
 }
 
