@@ -104,7 +104,6 @@ export function remarkRewriteStfLinks() {
 
     const manifest = loadManifest();
     const docsByRepoPath = new Map(manifest.docs.map((d) => [d.sourcePath, d.route]));
-    docsByRepoPath.set('doc/DONATION-TRANSPARENCY.md', '/community/#donation-transparency-report');
     const slug = path.basename(filePath, path.extname(filePath));
     const docEntry = manifest.docs.find((d) => d.slug === slug);
     if (!docEntry) return;

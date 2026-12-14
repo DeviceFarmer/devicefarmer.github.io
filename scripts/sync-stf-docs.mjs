@@ -9,7 +9,6 @@ const ROOT = path.resolve(__dirname, '..');
 const CACHE_DIR = path.join(ROOT, '.cache', 'stf');
 const OUT_DOCS_DIR = path.join(ROOT, 'src', 'content', 'docs', 'docs');
 const OUT_PUBLIC_DOCS_DIR = path.join(ROOT, 'public', 'docs');
-const OUT_PUBLIC_SPONSORS_DIR = path.join(ROOT, 'public', 'sponsors');
 const OUT_DATA_DIR = path.join(ROOT, 'src', 'data');
 
 const STF_REPO_URL = process.env.STF_REPO_URL || 'https://github.com/DeviceFarmer/stf.git';
@@ -33,7 +32,6 @@ export const DOC_ENTRIES = [
   { sourcePath: 'doc/API.md', slug: 'api', group: 'Automate' },
   { sourcePath: 'doc/coordinator.md', slug: 'coordinator', group: 'Automate' },
   { sourcePath: 'doc/automation-viewer.md', slug: 'automation-viewer', group: 'Automate' },
-  { sourcePath: 'doc/ai-agents.md', slug: 'ai-agents', group: 'Automate', optional: true },
   // Platforms
   { sourcePath: 'doc/android-h264-screen.md', slug: 'android-h264-screen', group: 'Platforms' },
   { sourcePath: 'doc/ios-provider.md', slug: 'ios-provider', group: 'Platforms' },
@@ -212,10 +210,8 @@ function main() {
 
   fs.rmSync(OUT_DOCS_DIR, { recursive: true, force: true });
   fs.rmSync(OUT_PUBLIC_DOCS_DIR, { recursive: true, force: true });
-  fs.rmSync(OUT_PUBLIC_SPONSORS_DIR, { recursive: true, force: true });
   fs.mkdirSync(OUT_DOCS_DIR, { recursive: true });
   fs.mkdirSync(OUT_PUBLIC_DOCS_DIR, { recursive: true });
-  fs.mkdirSync(OUT_PUBLIC_SPONSORS_DIR, { recursive: true });
   fs.mkdirSync(OUT_DATA_DIR, { recursive: true });
 
   const referencedAssets = new Set(ALWAYS_COPY_DOC_ASSETS);
@@ -270,34 +266,10 @@ function main() {
     }
   }
 
-  // Copy sponsor logos under doc/sponsors/ -> public/sponsors/
-  const sponsorsSrcDir = path.join(CACHE_DIR, 'doc', 'sponsors');
-  const sponsors = [];
-  if (fs.existsSync(sponsorsSrcDir)) {
-    for (const file of fs.readdirSync(sponsorsSrcDir)) {
-      const full = path.join(sponsorsSrcDir, file);
-      if (fs.statSync(full).isFile() && ASSET_EXTENSIONS.has(path.extname(file).toLowerCase())) {
-        fs.copyFileSync(full, path.join(OUT_PUBLIC_SPONSORS_DIR, file));
-        sponsors.push(`/sponsors/${file}`);
-      }
-    }
-  }
-
-  // Export DONATION-TRANSPARENCY.md for the Community & Support page
-  const donationPath = path.join(CACHE_DIR, 'doc', 'DONATION-TRANSPARENCY.md');
-  let donationMarkdown = '';
-  if (fs.existsSync(donationPath)) {
-    const rawDonation = fs.readFileSync(donationPath, 'utf8');
-    donationMarkdown = extractTitleAndBody(rawDonation, 'Donation transparency report').body;
-  }
-
   const manifest = {
     ref: STF_DOCS_REF,
     commitSha,
     syncedAt: new Date().toISOString(),
-    hasAiAgentsDoc: syncedDocs.some((d) => d.slug === 'ai-agents'),
-    sponsors,
-    donationMarkdown,
     docs: syncedDocs,
     copiedAssets: [...referencedAssets].sort(),
   };

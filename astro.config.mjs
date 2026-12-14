@@ -1,16 +1,7 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import { remarkRewriteStfLinks } from './src/plugins/remark-rewrite-stf-links.mjs';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const manifestPath = path.join(__dirname, 'src', 'data', 'stf-docs-manifest.generated.json');
-const hasAiAgentsDoc = fs.existsSync(manifestPath)
-  ? Boolean(JSON.parse(fs.readFileSync(manifestPath, 'utf8')).hasAiAgentsDoc)
-  : false;
 
 function normalizeBase(raw) {
   if (!raw || raw === '/') return '/';
@@ -22,20 +13,13 @@ const base = normalizeBase(process.env.BASE_PATH);
 const baseNoTrailing = base === '/' ? '' : base.slice(0, -1);
 const isPreview = base !== '/';
 
-const automateItems = [
-  { label: 'REST API & Swagger', slug: 'docs/api' },
-  { label: 'Coordinator (Appium / Grid)', slug: 'docs/coordinator' },
-  { label: 'Automation viewer', slug: 'docs/automation-viewer' },
-  ...(hasAiAgentsDoc ? [{ label: 'AI agents (MCP)', slug: 'docs/ai-agents' }] : []),
-];
-
 const headTags = [
   {
     tag: 'link',
     attrs: {
       rel: 'alternate',
       type: 'application/atom+xml',
-      title: 'DeviceFarmer STF News & Releases (Atom)',
+      title: 'DeviceFarmer News & Releases (Atom)',
       href: `https://devicefarmer.github.io${base}atom.xml`,
     },
   },
@@ -44,7 +28,7 @@ const headTags = [
     attrs: {
       rel: 'alternate',
       type: 'application/feed+json',
-      title: 'DeviceFarmer STF News & Releases (JSON Feed)',
+      title: 'DeviceFarmer News & Releases (JSON Feed)',
       href: `https://devicefarmer.github.io${base}feed.json`,
     },
   },
@@ -75,7 +59,7 @@ export default defineConfig({
   },
   integrations: [
     starlight({
-      title: 'DeviceFarmer STF',
+      title: 'DeviceFarmer',
       description:
         'Self-hosted, open-source device farm: control real Android and iOS devices from a browser.',
       favicon: '/favicon.svg',
@@ -123,7 +107,11 @@ export default defineConfig({
         },
         {
           label: 'Automate',
-          items: automateItems,
+          items: [
+            { label: 'REST API & Swagger', slug: 'docs/api' },
+            { label: 'Coordinator (Appium / Grid)', slug: 'docs/coordinator' },
+            { label: 'Automation viewer', slug: 'docs/automation-viewer' },
+          ],
         },
         {
           label: 'Platforms',

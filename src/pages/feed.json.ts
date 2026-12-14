@@ -6,7 +6,7 @@ export const GET: APIRoute = () => {
 
   const feed = {
     version: 'https://jsonfeed.org/version/1.1',
-    title: 'DeviceFarmer STF',
+    title: 'DeviceFarmer',
     home_page_url: 'https://devicefarmer.github.io/',
     feed_url: 'https://devicefarmer.github.io/feed.json',
     description:

@@ -1,6 +1,6 @@
 # devicefarmer.github.io
 
-Source for [https://devicefarmer.github.io](https://devicefarmer.github.io) — the public site and documentation portal for [DeviceFarmer STF](https://github.com/DeviceFarmer/stf).
+Source for [https://devicefarmer.github.io](https://devicefarmer.github.io) — the public site and documentation portal for [DeviceFarmer](https://github.com/DeviceFarmer) ([STF](https://github.com/DeviceFarmer/stf)).
 
 Built with [Astro](https://astro.build/) and [Starlight](https://starlight.astro.build/). Documentation under `/docs/` is synced at build time from [`DeviceFarmer/stf`](https://github.com/DeviceFarmer/stf) so docs have a single source of truth.
 

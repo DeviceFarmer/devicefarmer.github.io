@@ -250,22 +250,6 @@
   color: var(--sl-color-gray-2);
 }
 
-.df-sponsor-box {
-  display: inline-flex;
-  align-items: center;
-  padding: 1rem 1.5rem;
-  border-radius: 0.75rem;
-  border: 1px solid var(--sl-color-gray-5);
-  background: #ffffff;
-  margin: 0.5rem 0 1rem;
-}
-
-.df-sponsor-box img {
-  max-height: 2.5rem;
-  width: auto;
-  display: block;
-}
-
 /* Site Footer */
 .df-site-footer {
   margin-top: 2.5rem;

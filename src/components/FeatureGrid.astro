@@ -1,12 +1,5 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
 import { withBase } from '../lib/base';
-
-const manifestPath = path.join(process.cwd(), 'src', 'data', 'stf-docs-manifest.generated.json');
-const hasAiAgentsDoc = fs.existsSync(manifestPath)
-  ? Boolean(JSON.parse(fs.readFileSync(manifestPath, 'utf8')).hasAiAgentsDoc)
-  : false;
 
 const features = [
   {
@@ -70,16 +63,6 @@ const features = [
       'Run the STF interface in over a dozen community-maintained languages synchronized continuously from Transifex.',
     links: [{ label: 'Translation guide →', href: '/docs/translating/' }],
   },
-  {
-    title: 'AI agents / MCP',
-    badge: hasAiAgentsDoc ? undefined : 'Coming soon',
-    mutedBadge: !hasAiAgentsDoc,
-    description:
-      'Connect AI coding and QA agents to real STF devices through the Model Context Protocol (MCP) for autonomous inspection and UI verification.',
-    links: hasAiAgentsDoc
-      ? [{ label: 'AI agents (MCP) →', href: '/docs/ai-agents/' }]
-      : [{ label: 'Follow progress on GitHub ↗', href: 'https://github.com/DeviceFarmer/stf' }],
-  },
 ];
 ---
 
@@ -92,11 +75,7 @@ const features = [
         <div>
           <h3>
             <span>{item.title}</span>
-            {item.badge && (
-              <span class:list={['df-badge', { 'df-badge--muted': item.mutedBadge }]}>
-                {item.badge}
-              </span>
-            )}
+            {item.badge && <span class="df-badge">{item.badge}</span>}
           </h3>
           <p>{item.description}</p>
         </div>

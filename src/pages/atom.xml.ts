@@ -32,7 +32,7 @@ export const GET: APIRoute = () => {
 
   const xml = `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>DeviceFarmer STF</title>
+  <title>DeviceFarmer</title>
   <subtitle>Self-hosted, open-source Android and iOS device farm releases and announcements.</subtitle>
   <link href="https://devicefarmer.github.io/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://devicefarmer.github.io/"/>
