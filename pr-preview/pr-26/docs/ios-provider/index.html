@@ -1,0 +1,523 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Linux iOS provider in STF | DeviceFarmer</title><link rel="canonical" href="https://devicefarmer.github.io/pr-preview/pr-26/docs/ios-provider/"/><link rel="sitemap" href="/pr-preview/pr-26/sitemap-index.xml"/><link rel="alternate" type="application/atom+xml" title="DeviceFarmer News &amp; Releases (Atom)" href="https://devicefarmer.github.io/pr-preview/pr-26/atom.xml"/><link rel="alternate" type="application/feed+json" title="DeviceFarmer News &amp; Releases (JSON Feed)" href="https://devicefarmer.github.io/pr-preview/pr-26/feed.json"/><link rel="shortcut icon" href="/pr-preview/pr-26/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.1"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="Linux iOS provider in STF"/><meta property="og:type" content="article"/><meta property="og:url" content="https://devicefarmer.github.io/pr-preview/pr-26/docs/ios-provider/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Self-hosted, open-source device farm: control real Android and iOS devices from a browser."/><meta property="og:site_name" content="DeviceFarmer"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Self-hosted, open-source device farm: control real Android and iOS devices from a browser."/><meta name="robots" content="noindex, nofollow"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/pr-preview/pr-26/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/pr-preview/pr-26/_astro/middleware.ChYfWP6V.css"><script type="module" src="/pr-preview/pr-26/_astro/page.cNngjUgL.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/pr-preview/pr-26/" class="site-title sl-flex" data-astro-cid-6rvad3va><img alt="DeviceFarmer logo" src="/pr-preview/pr-26/_astro/logo-devicefarmer.DYegi_Iu.svg" width="512" height="512" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>DeviceFarmer</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/pr-preview/pr-26/_astro/Search.astro_astro_type_script_index_0_lang.DjfTQsik.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj><a href="https://github.com/DeviceFarmer/stf" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){document.querySelectorAll(`starlight-theme-select select`).forEach(t=>{t.value=e}),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="1q4l7h0" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-26/quick-start/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Quick start</span></a></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Get started</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-26/docs/why/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Why STF?</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-26/docs/docker-compose/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Docker Compose</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-26/docs/deployment/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Systemd deployment</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Use</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-26/docs/device-states/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Device states</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-26/docs/vnc/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>VNC</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-26/docs/adb-gateway/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>ADB gateway &amp; stc</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Automate</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-26/docs/api/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>REST API &amp; Swagger</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-26/docs/coordinator/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Coordinator (Appium / Grid)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-26/docs/automation-viewer/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Automation viewer</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Platforms</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-26/docs/ios-provider/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>iOS provider (beta)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-26/docs/android-h264-screen/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Android H.264 screen</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Operate</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-26/docs/metrics/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prometheus metrics</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-26/docs/ci/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>CI</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Contribute</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-26/docs/translating/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Translating</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-26/docs/credits/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Credits</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-26/ecosystem/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Ecosystem</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-26/news/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>News</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-26/community/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Community &amp; support</span></a></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><a href="https://github.com/DeviceFarmer/stf" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#processes-and-source" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Processes and source</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#runtime-dependencies" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Runtime dependencies</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#manual-launch-against-an-existing-stf-deployment" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Manual launch against an existing STF deployment</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#interactive-screen" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Interactive screen</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#installing-an-ipa" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Installing an IPA</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#verification" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Verification</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#hardware-coverage-and-limits" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Hardware coverage and limits</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#health-signing-and-recovery" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Health, signing and recovery</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#remote-wda-renewal" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Remote WDA renewal</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#shake-on-physical-iphones" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Shake on physical iPhones</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/pr-preview/pr-26/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#processes-and-source" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Processes and source</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#runtime-dependencies" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Runtime dependencies</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#manual-launch-against-an-existing-stf-deployment" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Manual launch against an existing STF deployment</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#interactive-screen" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Interactive screen</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#installing-an-ipa" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Installing an IPA</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#verification" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Verification</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#hardware-coverage-and-limits" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Hardware coverage and limits</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#health-signing-and-recovery" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Health, signing and recovery</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#remote-wda-renewal" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Remote WDA renewal</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#shake-on-physical-iphones" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Shake on physical iPhones</span></a></li></ul></nav></starlight-toc><script type="module" src="/pr-preview/pr-26/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>Linux iOS provider in STF</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><aside aria-label="Changed since the latest release" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>Changed since the latest release</p><div class="starlight-aside__content"><p>These docs follow the <code dir="auto">master</code> branch of STF. This page changed after <a href="https://github.com/DeviceFarmer/stf/releases/tag/v3.11.0">v3.11.0</a>, so parts of it may describe features that are not released yet. See <a href="/pr-preview/pr-26/news/#unreleased">what is not released yet</a> and <a href="https://github.com/DeviceFarmer/stf/commits/master/doc/ios-provider.md">the page’s history</a>.</p></div></aside>
+<p>The provider registers an iPhone in the existing STF device list and uses STF
+ownership, groups and transactions for browser control. A Mac is used to build
+and sign WebDriverAgent (WDA) and test apps; it is not a runtime node.</p>
+<p>See the <a href="/pr-preview/pr-26/docs/ios-media/">recorded demonstration</a> for real STF screenshots,
+short videos and GIFs of IPA installation, Shake and lock/unlock.</p>
+<p>For a local installation without Kubernetes, start with the
+<a href="https://github.com/DeviceFarmer/stf/blob/master/docker/ios/README.md">Linux Compose/native quick start</a>. It builds matching
+images, accepts a shared device configuration and generates private local state.
+The manual commands below describe the same roles for an existing STF deployment.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="processes-and-source">Processes and source</h2><a class="sl-anchor-link" href="#processes-and-source"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Processes and source”</span></a></div>
+<p>The runtime has three roles, independent of the deployment system.
+The local launcher supervises them for every explicitly configured phone.</p>
+<table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Responsibility</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">tunnel</code></td>
+<td>Privileged go-ios kernel tunnel and persistent pairing</td>
+<td><code dir="auto">tools/ios-prototype/container.mts</code></td>
+</tr>
+<tr>
+<td><code dir="auto">runtime</code></td>
+<td>Local API, selected UDID, developer image mounting, WDA startup, reconnects, IPA jobs</td>
+<td><code dir="auto">tools/ios-prototype/{main,runtime,server,installations}.mts</code></td>
+</tr>
+<tr>
+<td><code dir="auto">stf ios-provider</code></td>
+<td>Device registration, ownership, ZeroMQ commands, authenticated screen WebSocket</td>
+<td><code dir="auto">lib/cli/ios-provider/index.ts</code>, <code dir="auto">lib/units/ios-provider/</code></td>
+</tr>
+</tbody>
+</table>
+<p>The host owns <code dir="auto">usbmuxd</code>; Compose mounts only its socket at <code dir="auto">/run/usbmuxd</code>.
+Only the tunnel runs privileged. Runtime and bridge run as UID 1000 in Compose,
+or as the invoking Linux user in native mode. Socket watchdogs restart/remount
+stale socket mounts. Pairing, developer images, telemetry and job records are
+retained in private per-device state; tokens are private generated files.</p>
+<p>The prototype listens on loopback port 7400, the WDA forward uses 18100,
+and the tunnel registry uses 28100. The public screen endpoint is
+the STF-authenticated WebSocket on 17440. Raw WDA and the prototype API are not
+public ingress endpoints. Each WDA recovery changes a generation; each API
+process has a new instance UUID. Commands from the previous session are dropped.
+Releasing ownership aborts forwarded control requests and prevents queued
+runtime actions from reaching the phone. Cancellation cannot undo an input or
+power command already accepted by iOS.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="runtime-dependencies">Runtime dependencies</h2><a class="sl-anchor-link" href="#runtime-dependencies"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Runtime dependencies”</span></a></div>
+<p>The runtime entry point uses Node.js native TypeScript support without npm
+libraries. Use an official Node.js 22.18+, 24 or 26 build and verify
+<code dir="auto">node -p process.features.typescript</code>; some distribution builds disable it.</p>
+<table>
+<thead>
+<tr>
+<th>Dependency</th>
+<th>Tested source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>go-ios 1.3.2</td>
+<td><a href="https://github.com/danielpaulus/go-ios/tree/v1.3.2">CLI and WDA launch</a></td>
+</tr>
+<tr>
+<td>pymobiledevice3 11.32.0</td>
+<td><a href="https://github.com/doronz88/pymobiledevice3/blob/v11.32.0/pymobiledevice3/services/mobile_image_mounter.py">Developer image mounter</a></td>
+</tr>
+<tr>
+<td>iproxy (libusbmuxd)</td>
+<td><a href="https://github.com/libimobiledevice/libusbmuxd/blob/master/tools/iproxy.c">USB-only loopback forwarding</a></td>
+</tr>
+<tr>
+<td>Appium WebDriverAgent 16.15.0</td>
+<td><a href="https://github.com/appium/WebDriverAgent/tree/v16.15.0">Runner source</a></td>
+</tr>
+</tbody>
+</table>
+<p>On Debian/Ubuntu, install <code dir="auto">libusbmuxd-tools</code> for iproxy and
+<code dir="auto">libimobiledevice-utils</code> for pairing. Install pymobiledevice3 in a private venv:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/pr-preview/pr-26/_astro/ec.w36nc.css"><script type="module" src="/pr-preview/pr-26/_astro/ec.0vx5m.js"></script><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">python3</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-m</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">venv</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">~/.local/share/stf-ios-venv</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#096E72">~</span><span style="--0:#D6DEEB;--1:#403F53">/.local/share/stf-ios-venv/bin/python -m pip install </span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">pymobiledevice3==11.32.0</span><span style="--0:#D9F5DD;--1:#111111">'</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="python3 -m venv ~/.local/share/stf-ios-venv~/.local/share/stf-ios-venv/bin/python -m pip install &#x27;pymobiledevice3==11.32.0&#x27;"><div></div></button></div></figure></div>
+<p>Put that venv’s <code dir="auto">bin</code> directory first on PATH so <code dir="auto">python3</code> and <code dir="auto">pymobiledevice3</code>
+come from the same environment, or pass the executable inside the venv with
+<code dir="auto">--pymobiledevice3</code>. The runtime reads the selected device’s <code dir="auto">address</code> and <code dir="auto">rsdPort</code>
+from the existing go-ios kernel tunnel and passes <code dir="auto">--rsd HOST PORT</code> to the mounter.
+It does not start a second Python tunnel. A go-ios userspace tunnel cannot serve
+this external RSD connection. Initial developer-image personalization/download
+requires outbound Internet access. Compose bundles these dependencies.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="manual-launch-against-an-existing-stf-deployment">Manual launch against an existing STF deployment</h2><a class="sl-anchor-link" href="#manual-launch-against-an-existing-stf-deployment"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Manual launch against an existing STF deployment”</span></a></div>
+<p>Required values are the selected UDID, the installed signed WDA runner ID and
+a token file (or <code dir="auto">STF_IOS_PROTOTYPE_TOKEN</code>). <code dir="auto">--install-dir</code> defaults to
+<code dir="auto">~/.stf-ios-installations</code>. IPA installation is disabled without <code dir="auto">--storage-url</code>.
+The runtime and its read-only <code dir="auto">--doctor</code> mode accept these additional options:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">--port</code>, <code dir="auto">--wda-port</code>, <code dir="auto">--tunnel-port</code></td>
+<td><code dir="auto">7400</code>, <code dir="auto">18100</code>, <code dir="auto">28100</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--wda-mjpeg-port</code></td>
+<td>Internal WDA screen port on earlier iOS releases, <code dir="auto">19100</code> by default</td>
+</tr>
+<tr>
+<td><code dir="auto">--appium-mjpeg-port</code></td>
+<td>Unset. Enables Appium video on iOS 27 and later and sets the shared WDA MJPEG port on earlier releases</td>
+</tr>
+<tr>
+<td><code dir="auto">--mjpeg-port</code></td>
+<td>Alias for <code dir="auto">--appium-mjpeg-port</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--go-ios</code>, <code dir="auto">--iproxy</code></td>
+<td><code dir="auto">ios</code>, <code dir="auto">iproxy</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--image-mounter</code></td>
+<td><code dir="auto">go-ios</code>; use <code dir="auto">pymobiledevice3</code> for iOS 27</td>
+</tr>
+<tr>
+<td><code dir="auto">--pymobiledevice3</code></td>
+<td><code dir="auto">pymobiledevice3</code>, or an absolute virtual-environment executable path</td>
+</tr>
+<tr>
+<td><code dir="auto">--xctest-config</code></td>
+<td><code dir="auto">WebDriverAgentRunner.xctest</code></td>
+</tr>
+<tr>
+<td><code dir="auto">--state-dir</code></td>
+<td><code dir="auto">~/.stf-ios</code></td>
+</tr>
+</tbody>
+</table>
+<p>The loopback ports used by the runtime must be distinct and available. The
+signed WDA artifact must listen on device port <code dir="auto">8100</code> and serve MJPEG on
+device port <code dir="auto">9100</code> when the stream is used. Stop any competing WDA/Appium
+controller first.
+Compose/native launchers choose ports and create private tokens automatically;
+for a manual deployment, first generate a token and start the kernel tunnel in
+a separate terminal:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">mkdir</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-p</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">~/.local/state/stf-ios</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">chmod</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">700</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">~/.local/state/stf-ios</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">openssl</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">rand</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-hex</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">32</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">~/.local/state/stf-ios/token</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">chmod</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">600</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">~/.local/state/stf-ios/token</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">sudo</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">install</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-d</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-m</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">700</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">/var/lib/stf-ios-pairing</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">sudo</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">ios</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--udid=YOUR_UDID</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--tunnel-info-port=28100</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">tunnel</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">start</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--pair-record-path=/var/lib/stf-ios-pairing</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="mkdir -p ~/.local/state/stf-ioschmod 700 ~/.local/state/stf-iosopenssl rand -hex 32 > ~/.local/state/stf-ios/tokenchmod 600 ~/.local/state/stf-ios/tokensudo install -d -m 700 /var/lib/stf-ios-pairingsudo ios --udid=YOUR_UDID --tunnel-info-port=28100 tunnel start \  --pair-record-path=/var/lib/stf-ios-pairing"><div></div></button></div></figure></div>
+<p>Use that token file for both runtime and bridge, and keep the pairing directory
+between runs. The manual tunnel stays alive until explicitly stopped; unlike
+<code dir="auto">stf local</code>, it is not supervised by the provider. Run the runtime/bridge as an
+ordinary user with access to the host usbmuxd socket. Check prerequisites without
+starting WDA (exit code 1 means a failed prerequisite):</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">node</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">tools/ios-prototype/main.mts</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--doctor</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--udid</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">YOUR_UDID</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--image-mounter</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pymobiledevice3</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="node tools/ios-prototype/main.mts --doctor --udid YOUR_UDID \  --image-mounter pymobiledevice3"><div></div></button></div></figure></div>
+<p>The prototype entry point needs no npm dependencies:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">node</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">tools/ios-prototype/main.mts</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--udid</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">YOUR_UDID</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--wda-bundle-id</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">YOUR_SIGNED_RUNNER.xctrunner</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--image-mounter</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pymobiledevice3</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--token-file</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">~/.local/state/stf-ios/token</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--storage-url</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">http://127.0.0.1:7102/</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="node tools/ios-prototype/main.mts \  --udid YOUR_UDID \  --wda-bundle-id YOUR_SIGNED_RUNNER.xctrunner \  --image-mounter pymobiledevice3 \  --token-file ~/.local/state/stf-ios/token \  --storage-url http://127.0.0.1:7102/"><div></div></button></div></figure></div>
+<p>The STF bridge is started separately:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">node</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">lib/cli/index.js</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">ios-provider</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--serial</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">YOUR_UDID</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--token-file</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">~/.local/state/stf-ios/token</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--prototype-url</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">http://127.0.0.1:7400</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--api-url</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">http://127.0.0.1:7106</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--public-origin</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">https://YOUR_STF_HOST</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--storage-url</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">http://127.0.0.1:7102/</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--screen-url</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">wss://YOUR_STF_HOST/ios/YOUR_DEVICE_ID/screen</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--connect-push</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">tcp://127.0.0.1:7113</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--connect-sub</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">tcp://127.0.0.1:7111</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--name</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">Linux iOS</span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--market-name</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">iPhone 16 Plus</span><span style="--0:#D9F5DD;--1:#111111">'</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="node lib/cli/index.js ios-provider \  --serial YOUR_UDID --token-file ~/.local/state/stf-ios/token \  --prototype-url http://127.0.0.1:7400 \  --api-url http://127.0.0.1:7106 \  --public-origin https://YOUR_STF_HOST \  --storage-url http://127.0.0.1:7102/ \  --screen-url wss://YOUR_STF_HOST/ios/YOUR_DEVICE_ID/screen \  --connect-push tcp://127.0.0.1:7113 \  --connect-sub tcp://127.0.0.1:7111 \  --name &#x27;Linux iOS&#x27; --market-name &#x27;iPhone 16 Plus&#x27;"><div></div></button></div></figure></div>
+<p>The bridge defaults are prototype URL <code dir="auto">http://127.0.0.1:7400</code>, screen port
+17440 and ownership timeout 900 seconds. Every argument also has a corresponding
+<code dir="auto">STF_IOS_PROVIDER_*</code> environment variable. Adapt API, storage and ZeroMQ addresses
+to your deployment. Route the public screen URL through your reverse proxy to the bridge screen port, preserving
+cookies, Origin and WebSocket headers; see the local Nginx generator for an
+example. UDID and WDA bundle ID must match the selected physical phone.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="interactive-screen">Interactive screen</h2><a class="sl-anchor-link" href="#interactive-screen"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Interactive screen”</span></a></div>
+<p>STF selects the live screen and gesture transport for each phone from its iOS
+version. A deployment can use both modes at the same time.</p>
+<table>
+<thead>
+<tr>
+<th>iOS version</th>
+<th>Live screen and gestures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>iOS 27 and later</td>
+<td>CoreDevice HEVC video and single-finger touch events as the owner drags</td>
+</tr>
+<tr>
+<td>Earlier supported releases, including iOS 26</td>
+<td>WDA MJPEG video, with taps and completed swipes sent through WDA</td>
+</tr>
+</tbody>
+</table>
+<p>CoreDevice requires a go-ios kernel tunnel with Remote Service Discovery (RSD)
+and HEVC decoding through WebCodecs in a secure browser context. Use HTTPS for
+shared deployments or the loopback origin from the <a href="https://github.com/DeviceFarmer/stf/blob/master/docker/ios/README.md#configure-one-or-several-iphones">local quick start</a>.
+STF opens one CoreDevice screen session per phone during manual reservations.
+The session opens the phone’s touch input when its video starts rather than on
+the first touch. Opening it took up to a second and cut that touch’s hold short.
+Both modes enforce STF ownership and pause live viewing for automation
+reservations. STF uses WDA for screenshots and operations such as Home and
+text input in both modes.</p>
+<p>Reserve the iPhone through the STF API before starting an Appium session. STF
+closes its manual CoreDevice stream, stops only its own media streams on the
+phone and waits up to 20 seconds for them to end. Appium then uses WDA without
+restarting it. From
+the runtime’s network namespace, set
+<code dir="auto">appium:webDriverAgentUrl</code> to <code dir="auto">http://127.0.0.1:18100</code> and provide the device’s
+<code dir="auto">appium:udid</code> and <code dir="auto">appium:platformVersion</code>. Quit the Appium session before
+releasing the reservation so STF can resume its own WDA health checks.
+This workflow also works on iOS versions that predate CoreDevice screen support.</p>
+<p>On iOS 27 or later, start the runtime with <code dir="auto">--appium-mjpeg-port=19100</code> to enable
+optional Appium video. On earlier releases, the runtime already forwards WDA
+MJPEG to internal loopback port <code dir="auto">19100</code> for manual viewing unless an explicit
+port overrides it. Set <code dir="auto">appium:mjpegServerPort</code> to the forwarded port for
+recording or <code dir="auto">appium:mjpegScreenshotUrl</code> to its loopback URL for streamed
+screenshots. Choose a port distinct from the API, WDA and tunnel ports.</p>
+<p>Existing launch commands can use <code dir="auto">--mjpeg-port</code> as an alias for
+<code dir="auto">--appium-mjpeg-port</code>. Use <code dir="auto">--wda-mjpeg-port</code> to customize the forward for
+manual WDA screens on earlier iOS releases. Explicit MJPEG options must agree
+on the port because the runtime opens a single loopback forward.</p>
+<p>Update the STF app, iOS provider and runtime together so all three agree on
+the screen protocol for each phone.</p>
+<p>See the <a href="https://github.com/DeviceFarmer/stf/blob/master/doc/ios-screen-benchmark.md">response-time measurements</a> for the comparison
+with the previous screen path and the results from two physical iPhones.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="installing-an-ipa">Installing an IPA</h2><a class="sl-anchor-link" href="#installing-an-ipa"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Installing an IPA”</span></a></div>
+<p>Claim the iPhone, open its dashboard and drop one <code dir="auto">.ipa</code> into <strong>App Upload</strong>,
+or onto the device screen. The limit is 1 GiB. STF accepts an already signed
+development, ad hoc or enterprise package provisioned for that phone; it does
+not sign, re-sign or bypass Apple verification. An App Store download, simulator
+build or arbitrary unsigned IPA is not an installation artifact for this flow.</p>
+<p>The browser uploads the file through existing <code dir="auto">/s/upload/blob</code> storage and sends
+<code dir="auto">InstallMessage</code> with a unique <code dir="auto">requestId</code>. The bridge accepts only STF blob
+paths, forwards the artifact identifier to the local API and attaches a private
+ownership lease. The browser cannot supply a download host or command arguments.</p>
+<p>The job downloads only from the configured storage origin, without redirects.
+The bounded Python preflight checks ZIP paths and sizes, the app plist, arm64
+architecture, minimum iOS version, embedded profile expiry and device inclusion.
+It verifies the profile CMS structure/signature without checking its Apple trust
+chain. <strong>iOS performs the authoritative application and profile trust checks.</strong>
+The installer invokes <code dir="auto">ios --udid=... install --path=...</code>, confirms the bundle
+and version in <code dir="auto">ios apps</code>, and optionally opens the app through the owned WDA
+session. WDA itself cannot be replaced through this panel.</p>
+<p>The UI displays upload/download percentages and named indeterminate stages for
+validation, installation, verification and launch. It shows app metadata and
+profile expiry after success. A launch failure is reported separately from a
+successful installation. The panel supports cancellation and restoring the
+latest job after a page refresh within the same ownership session. This first
+version accepts local files; URL installation and iOS uninstall are not exposed.</p>
+<table>
+<thead>
+<tr>
+<th>Private API (all POST, JSON, Bearer token)</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">/installations/start</code></td>
+<td>Idempotent start with request UUID, lease, artifact ID/hash, runtime instance/generation and launch flag</td>
+</tr>
+<tr>
+<td><code dir="auto">/installations/status</code></td>
+<td>Job by UUID or latest job for the supplied lease</td>
+</tr>
+<tr>
+<td><code dir="auto">/installations/keepalive</code></td>
+<td>Extend the active ownership lease by 10 seconds</td>
+</tr>
+<tr>
+<td><code dir="auto">/installations/cancel</code></td>
+<td>Stop the job belonging to that lease</td>
+</tr>
+</tbody>
+</table>
+<p>The bridge renews the job lease during its normal polling. Ownership release,
+USB recovery, API restart or missing bridge heartbeats interrupt the operation.
+Interrupted jobs are never retried automatically. Stopping an installer cannot
+undo work already accepted by iOS, so the UI explicitly reports an uncertain
+outcome where appropriate. It does not delete an app as cancellation cleanup.</p>
+<p>Private job records are bounded to 64 retained jobs, expired after 24 hours on
+startup or the next start. Temporary IPA files are removed when jobs finish and
+abandoned job directories are removed after restart. The existing STF temporary
+storage service controls the lifetime of the uploaded blob.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="verification">Verification</h2><a class="sl-anchor-link" href="#verification"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Verification”</span></a></div>
+<p><code dir="auto">npm run test:unit</code> covers the STF bridge, wire compatibility, authentication and
+prototype lifecycle. <code dir="auto">npm run test:ios-prototype</code> also exercises job persistence,
+idempotency, ownership, cancellation, stream limits and synthetic ZIP/plist/
+Mach-O/CMS fixtures. <code dir="auto">npm run test:component</code> covers browser-side file routing,
+status polling, lost acknowledgements and transaction timeouts without browser
+automation. Actual IPA acceptance and app launch still require a signed artifact
+and a real iPhone; record that separately from fixture tests.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="hardware-coverage-and-limits">Hardware coverage and limits</h3><a class="sl-anchor-link" href="#hardware-coverage-and-limits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Hardware coverage and limits”</span></a></div>
+<p>The following integration trials used the WDA screen path. CoreDevice
+hardware results are recorded separately in the response-time measurements.</p>
+<table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Devices</th>
+<th>Observed behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux amd64 USB worker, Kubernetes, Proxmox passthrough</td>
+<td>iPhone 13 Pro / iOS 26.7.1; 14 Plus and 16 Plus / iOS 27.0.1</td>
+<td>Three simultaneous owners and streams; cross-owner access denied; isolated Home and WDA/USB recovery; 13 Pro reboot recovered after physical unlock; health/signing metadata persisted</td>
+</tr>
+<tr>
+<td>Clean Ubuntu 26.04 amd64 VM, Docker Engine 29.9.1 / Compose 5.6.0</td>
+<td>iPhone 13 Pro / iOS 26.7.1 and Galaxy A55 / Android 16</td>
+<td>Both images built; public STF screen/input, signed IPA installation/launch, Shake, lock/unlock and screenshots; iPhone USB reconnect and usbmuxd socket replacement recovered</td>
+</tr>
+<tr>
+<td>Native <code dir="auto">stf local</code> on the same Ubuntu host</td>
+<td>The same 13 Pro</td>
+<td>Public screen/control/IPA checks; shutdown removed runtime, bridge, forwards and root tunnel/helper</td>
+</tr>
+</tbody>
+</table>
+<p>Real UIKit test-app counters confirmed Shake events on 13 Pro and 16 Plus.
+The <a href="/pr-preview/pr-26/docs/ios-media/">recordings</a> show manual browser checks on 13 Pro.
+These hardware trials establish the behaviors above for those environments;
+automated tests use fixtures and do not replace fresh hardware validation.</p>
+<p>Remaining limits and verification gaps:</p>
+<ul>
+<li>Simultaneous real multi-iPhone Compose operation has not been tested. The local
+trial used one connected iPhone and two configured absent phones to check isolation.</li>
+<li>A shared USB disconnect also disconnected the Android phone; its existing ADB
+container needed a restart to rediscover it. This does not establish automatic
+Android recovery across a shared USB failure.</li>
+<li>A full shared-VM reboot and physical WDA expiry/renewal remain unverified.
+Power commands and passcode entry were not repeated in the local packaging trial.</li>
+<li>The CoreDevice screen supports portrait orientation and single-finger gestures.
+During rapid motion, the iPhone encoder can temporarily add gray padding inside
+the frame. The next full-resolution frame restores the complete picture.</li>
+<li>STF does not install or manage Appium Grid.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="health-signing-and-recovery">Health, signing and recovery</h2><a class="sl-anchor-link" href="#health-signing-and-recovery"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Health, signing and recovery”</span></a></div>
+<p><code dir="auto">GET /device</code> includes a bounded <code dir="auto">ios</code> status object: preparation phase, actionable
+reason, retry count, last-ready time, device name, lock state, battery, free/total
+storage, telemetry time and WDA signing metadata. The provider selects the UDID
+for <strong>every</strong> device command. Battery and storage refresh about every 30 seconds;
+installed WDA and profiles refresh on connection and every 30 minutes. Failed
+reads retain their previous values and timestamps. Private <code dir="auto">--state-dir</code>
+(default <code dir="auto">~/.stf-ios</code>) preserves that metadata across runtime restarts on persistent storage.</p>
+<p>WDA expiry comes from installed provisioning profiles matching the exact runner
+application identifier and the selected device. Multiple matching profiles are
+reported as ambiguous with the earliest date; the service cannot prove which
+one signed the installed app. Missing/unreadable profiles are not presented as
+valid. An expiry warning starts 48 hours before the reported UTC expiry.</p>
+<p>Devices shows the expiry on each iPhone card in the browser’s local time zone.</p>
+<p>The STF bridge publishes the existing <code dir="auto">DevicePropertiesMessage</code> with reserved
+property <code dir="auto">stf.ios.status</code>. The processor validates and saves it only on iOS
+records; WebSocket updates the device card and control/info panes. Metadata also
+updates while an already registered phone is disconnected. A phone that has
+never completed WDA preparation has no STF identity yet: inspect its private
+runtime/provider logs during onboarding. <a href="/pr-preview/pr-26/docs/device-states/#ios-devices">Device states</a> lists
+every phase and reason.</p>
+<p>Diagnostics distinguish missing USB, trust/unlock, WDA missing or expired,
+tunnel, developer-image and WDA/session startup failures. Recovery retries
+automatically. After a restart, iOS usually asks for the passcode on the phone
+before it lets WDA start, even once the screen is open. STF then reports
+<code dir="auto">passcode_required</code> and continues by itself after the passcode is entered. A
+screen lock keeps the phone present and owned while WDA remains ready. The live
+screen is available after unlock. The owner can use
+<strong>Lock screen / Unlock screen</strong>;
+iOS 27 uses a 200 ms IOHID Power press to avoid activating Siri. If the phone
+is still unlocked 5 seconds later, as on an iPhone Duo with iOS 27.2, STF uses
+AssistiveTouch instead. Earlier versions use the standard English/Russian
+AssistiveTouch Lock Screen action and restore its settings. An asleep iOS 26
+phone may need the system Home command before its AssistiveTouch control is
+available. Unlock explicitly wakes the system UI
+before WDA’s unlock command. Both UI buttons stay available because WDA’s cached
+lock flag can lag a sleeping screen. Repeating Lock on a known locked device
+does not send another Power press. Automatic unlock supports a simple lock
+without a passcode. If iOS requires a passcode, unlock the phone in person before
+starting the live screen. WDA Home, text and screenshots remain available through
+their existing commands. Shaking and app activation require an unlocked phone.</p>
+<p>Set <code dir="auto">--auto-screen-sleep</code> on an iOS provider to wake the iPhone when it is
+reserved in STF or by the Coordinator. STF waits for the phone to unlock before
+starting control or handing WDA to Appium. Enable this option after verifying
+that <strong>Lock screen</strong> and <strong>Unlock screen</strong> work on the phone without a passcode.
+The first reservation after the provider or iOS runtime reconnects explicitly
+wakes the phone because WDA can report a stale lock state. If wake fails before
+capture, the Coordinator releases the allocation. An exact-serial request
+reports <code dir="auto">ios_screen_wake_failed</code>. A pool request can try other matching devices
+until its original queue deadline.</p>
+<p>The provider locks the screen 30 seconds after a manual reservation or
+Coordinator lease ends, or after an unowned phone registers on startup or
+reconnect. A new reservation cancels the pending lock. After an Appium lease
+ends, the delay starts once WDA has returned to STF. A failed lock is retried
+after 60 seconds, with up to three attempts per idle period. The iPhone status
+shows a warning if all attempts fail. Existing API automation captures,
+including WDA renewal, leave the screen available after release. Coordinator-managed
+sleep requires the updated STF API and Coordinator to mark their captures.</p>
+<p><strong>Restart iPhone</strong> and <strong>Power off iPhone</strong> require an in-product confirmation
+and the current owner. They use go-ios diagnostics for the selected UDID, not a
+simulated side/volume chord. The UI reports command acceptance, not completed
+startup/shutdown. Power off requires physical access to turn the phone on again.
+Acceptance invalidates queued commands; a real disconnect ends ownership and
+viewers. Reconnect and claim again after recovery. Old commands and IPA jobs are
+not replayed. The iOS screen client retries temporary WebSocket failures with
+bounded backoff while the current user still owns a ready, present device;
+release and unmount cancel pending retries. go-ios v1.3.2 may exit zero on a power error: the provider also
+requires its explicit <code dir="auto">ok</code> log acknowledgement and rejects error logs.
+After a full device reboot, physical unlock may be required by iOS before USB
+services become available. A lost Proxmox USB assignment must be restored at the
+hypervisor; a provider cannot recover hardware absent from the VM.</p>
+<p>To renew a Personal Team runner:</p>
+<ol>
+<li>Reconnect the selected iPhone to the signing Mac and open the same WDA project.</li>
+<li>Select the existing Team and runner bundle ID, enable automatic signing,
+then build/install the runner for that device. Keep the same identifier.</li>
+<li>Confirm developer trust/Developer Mode on the device if iOS requests it.
+Also check Settings → Developer → Enable UI Automation; it is a separate
+required switch, as described in <a href="https://github.com/appium/appium-xcuitest-driver/blob/master/docs/getting-started/device-setup.md#required-settings">Appium’s device preparation guide</a>.</li>
+<li>Return USB to the Linux VM, unlock and confirm computer trust when prompted.</li>
+<li>The provider reconnects without a Mac runtime node. Check the new expiry in STF.</li>
+</ol>
+<p>Do not delete persistent pairing state or replace the runner through App Upload as a
+renewal shortcut. A profile alone cannot renew the app’s code signature.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="remote-wda-renewal">Remote WDA renewal</h3><a class="sl-anchor-link" href="#remote-wda-renewal"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Remote WDA renewal”</span></a></div>
+<p>For a Linux Kubernetes deployment, use the signing Mac to renew WDA while the
+selected iPhone stays connected to its Linux USB node.</p>
+<ol>
+<li>
+<p>Set up the <a href="https://github.com/DeviceFarmer/stf/blob/master/tools/wda-renewal/README.md#quickstart">renewal command</a> and
+<a href="https://github.com/DeviceFarmer/stf/blob/master/tools/wda-renewal/SIGNER.md">Xcode signer</a>. Keep Apple credentials on
+the Mac. Pick an available iPhone and check that the phone itself can reach
+<code dir="auto">ppq.apple.com</code> over HTTPS for developer app verification.</p>
+</li>
+<li>
+<p>Run the command on the Mac from the STF checkout. Use the configuration for
+the intended iPhone when checking one device.</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">python3</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">tools/wda-renewal/renew.py</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--config</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">/secure/wda/config/renew.json</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="python3 tools/wda-renewal/renew.py --config /secure/wda/config/renew.json"><div></div></button></div></figure></div>
+<p>The command reports <code dir="auto">notDue</code> when the profile is outside the configured
+renewal window.</p>
+</li>
+<li>
+<p>For a one-iPhone run, look for <code dir="auto">renewed: 1</code>. Confirm the new expiry on its
+Devices card and take a screenshot through WDA. Close any manual STF session,
+then acquire and release a fresh Coordinator lease for that phone.</p>
+</li>
+</ol>
+<p>On failure, add <code dir="auto">--status</code> to the command to read the saved result and inspect
+the private attempt logs. Keep the drain, journal and signed artifact while
+resolving the reported cause, then rerun with the same configuration. If the
+runner was replaced manually, reconcile the installed app and profile with the
+journal before resuming. A saved installation can cause the worker to skip USB
+installation on retry. If the pending profile has expired, keep the operation
+drained while arranging signing and recovery for that iPhone.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="shake-on-physical-iphones">Shake on physical iPhones</h2><a class="sl-anchor-link" href="#shake-on-physical-iphones"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Shake on physical iPhones”</span></a></div>
+<p>The iPhone dashboard has <strong>Shake phone</strong>. It invokes the system AssistiveTouch
+Shake action, which sends UIKit motion events to the foreground application.
+It does not synthesize CoreMotion accelerometer samples; apps listening only to
+raw sensor data may require a different debug trigger.</p>
+<p>The command is an owned transaction (<code dir="auto">device.shake</code> → <code dir="auto">IosShakeMessage</code> → private
+<code dir="auto">POST /shake</code>). It shares the input queue, checks the runtime instance/generation,
+and cancels further gestures if ownership is released. UI waits for the result
+and displays a failure rather than claiming a successful shake.</p>
+<p>AssistiveTouch is enabled only for the operation when necessary. WDA inspects
+points without tapping to locate its separate system process, then uses bounds
+from its actual accessibility elements. It selects only known Device, More and
+Shake actions; English and Russian standard menus are supported. Customized or
+unrecognized menus fail explicitly. Existing WDA application-detection settings
+and the original AssistiveTouch enabled state are restored on success, failure
+and request cancellation. No WDA fork/re-signing is needed for this command.</p>
+<p>See <a href="https://support.apple.com/en-am/guide/iphone/iph96b21954/ios">Apple’s AssistiveTouch guide</a>
+and <a href="https://appium.github.io/appium-xcuitest-driver/latest/reference/execute-methods/#mobile-shake">Appium’s shake limitation</a>.</p></div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/DeviceFarmer/stf/edit/master/doc/ios-provider.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/pr-preview/pr-26/docs/automation-viewer/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Automation viewer</span></span></a><a href="/pr-preview/pr-26/docs/android-h264-screen/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Android H.264 screen</span></span></a></div></footer><footer class="df-site-footer" aria-label="Project links and license"><div class="df-site-footer__inner"><p class="df-site-footer__copy"><strong>DeviceFarmer</strong> — Open-source device farm for Android and iOS. Licensed under <a href="https://github.com/DeviceFarmer/stf/blob/master/LICENSE">Apache-2.0</a>.</p><nav class="df-site-footer__links" aria-label="Footer navigation"><a href="https://github.com/DeviceFarmer/stf">GitHub (DeviceFarmer/stf)</a><a href="/pr-preview/pr-26/quick-start/">Quick start</a><a href="/pr-preview/pr-26/ecosystem/">Ecosystem</a><a href="/pr-preview/pr-26/news/">Releases</a><a href="/pr-preview/pr-26/community/">Community &amp; security</a><a href="/pr-preview/pr-26/atom.xml">Atom</a><a href="/pr-preview/pr-26/feed.json">JSON Feed</a></nav></div></footer></div></div></main></div></div></div></div></body></html>
