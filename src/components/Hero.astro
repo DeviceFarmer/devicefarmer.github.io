@@ -26,23 +26,23 @@ import { withBase } from '../lib/base';
       muted
       playsinline
       preload="metadata"
-      width="960"
-      height="560"
-      poster={withBase('/demo/stf-browser-control-poster.svg')}
-      aria-label="STF browser control and remote ADB demonstration on an Android emulator"
+      width="1440"
+      height="1032"
+      poster={withBase('/demo/stf-browser-control-poster.jpg')}
+      aria-label="Recording of STF controlling an Android emulator: opening the device, browsing Settings, and running a shell command"
     >
       <source src={withBase('/demo/stf-browser-control.webm')} type="video/webm" />
       <source src={withBase('/demo/stf-browser-control.mp4')} type="video/mp4" />
       <img
-        src={withBase('/demo/stf-browser-control-poster.svg')}
-        width="960"
-        height="560"
-        alt="STF browser control showing an Android emulator screen stream, remote ADB gateway command, and telemetry"
+        src={withBase('/demo/stf-browser-control-poster.jpg')}
+        width="1440"
+        height="1032"
+        alt="STF showing an Android emulator's screen next to its dashboard, with a shell command's output"
       />
     </video>
     <figcaption class="df-demo-frame__caption">
-      <span>Browser H.264 control + remote ADB gateway (<code>stc</code>)</span>
-      <span>Self-hosted via Docker Compose</span>
+      <span>STF controlling an Android emulator, screen streamed as H.264</span>
+      <span>Recorded on a local Docker Compose setup</span>
     </figcaption>
   </figure>
 </section>

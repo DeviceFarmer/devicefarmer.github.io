@@ -191,12 +191,11 @@ function main() {
     }
   }
 
-  // Check authored pages + demo poster for zero retail device models & zero private LAN IPs/hostnames
+  // Check authored pages for zero retail device models & zero private LAN IPs/hostnames
   const authoredCheckFiles = [
     'index.html',
     'quick-start/index.html',
     'ecosystem/index.html',
-    'demo/stf-browser-control-poster.svg',
   ];
   const disallowedOnAuthored = [
     /\bNexus\s+\d/i,
