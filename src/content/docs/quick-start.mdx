@@ -50,11 +50,16 @@ services:
   provider:
     environment:
       STF_PROVIDER_ALLOW_REMOTE: "true"
+  # The devicefarmer/adb image is amd64 only; Apple silicon Macs run it emulated
+  adb:
+    platform: linux/amd64
 EOF
 
 docker compose up -d --wait
 docker compose exec adb adb connect host.docker.internal:5555
 ```
+
+The emulator then asks to **Allow USB debugging** from the new computer. Tick *Always allow from this computer* and tap **Allow**, then run the `adb connect` line again.
 
 ## 3. Sign in and control a device
 
