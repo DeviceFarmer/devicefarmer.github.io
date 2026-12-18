@@ -488,7 +488,9 @@ the Mac. Pick an available iPhone and check that the phone itself can reach
 the intended iPhone when checking one device.</p>
 <div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">python3</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">tools/wda-renewal/renew.py</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--config</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">/secure/wda/config/renew.json</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="python3 tools/wda-renewal/renew.py --config /secure/wda/config/renew.json"><div></div></button></div></figure></div>
 <p>The command reports <code dir="auto">notDue</code> when the profile is outside the configured
-renewal window.</p>
+renewal window. For automatic checks, <a href="https://github.com/DeviceFarmer/stf/blob/master/tools/wda-renewal/README.md#scheduled-renewal">set up the optional macOS
+LaunchAgent</a>. It can
+renew one idle iPhone per pass while the phones remain on the farm.</p>
 </li>
 <li>
 <p>For a one-iPhone run, look for <code dir="auto">renewed: 1</code>. Confirm the new expiry on its
@@ -500,9 +502,10 @@ then acquire and release a fresh Coordinator lease for that phone.</p>
 the private attempt logs. Keep the drain, journal and signed artifact while
 resolving the reported cause, then rerun with the same configuration. If the
 runner was replaced manually, reconcile the installed app and profile with the
-journal before resuming. A saved installation can cause the worker to skip USB
-installation on retry. If the pending profile has expired, keep the operation
-drained while arranging signing and recovery for that iPhone.</p>
+journal before resuming. A confirmed installation is reused on retry. If the
+result is unknown (<code dir="auto">install_outcome_unknown</code>), both manual and scheduled retries
+block a second USB installation. Keep the operation drained while investigating
+an uncertain result or recovering an expired profile.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="shake-on-physical-iphones">Shake on physical iPhones</h2><a class="sl-anchor-link" href="#shake-on-physical-iphones"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Shake on physical iPhones”</span></a></div>
 <p>The iPhone dashboard has <strong>Shake phone</strong>. It invokes the system AssistiveTouch
 Shake action, which sends UIKit motion events to the foreground application.
