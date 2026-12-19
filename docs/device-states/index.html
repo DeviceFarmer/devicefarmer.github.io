@@ -145,9 +145,9 @@ finishes its setup. It is not reset when the device goes away. Always check <cod
 <code dir="auto">using</code> is <code dir="auto">true</code> only for the owner, administrators included. For an administrator,
 <code dir="auto">adminAccess</code> is <code dir="auto">true</code> for every device that another user holds.</li>
 <li><code dir="auto">claimed</code> is <code dir="auto">true</code> for up to 2 minutes after the owner reboots the device with
-<code dir="auto">keepOwnership</code>, or after a device in use disappears when the processor runs with
-<code dir="auto">--auto-restore-owner</code>. The 2 minutes start when the reboot is requested, or when the device
-goes away. A device with an automation lease is never claimed. The owner gets the device
+<code dir="auto">keepOwnership</code>, or after a device in use disappears or goes offline when the processor runs
+with <code dir="auto">--auto-restore-owner</code>. The 2 minutes start when the reboot is requested, or when the
+device goes away. A device with an automation lease is never claimed. The owner gets the device
 back with the same <code dir="auto">usage</code> and timeout that the reservation had before. While <code dir="auto">claimed</code> is
 <code dir="auto">true</code>, only the user it is kept for can take the device: <strong>Use</strong> in the web UI,
 <code dir="auto">POST /api/v1/user/devices</code>, and a join by ADB key or VNC password all refuse everyone else,
