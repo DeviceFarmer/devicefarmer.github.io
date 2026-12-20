@@ -1,0 +1,702 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>DeviceFarmer</title>
+  <subtitle>Self-hosted, open-source Android and iOS device farm releases and announcements.</subtitle>
+  <link href="https://devicefarmer.github.io/atom.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://devicefarmer.github.io/"/>
+  <updated>2026-12-02T23:12:09.000Z</updated>
+  <id>https://devicefarmer.github.io</id>
+  <author>
+    <name>DeviceFarmer Maintainers</name>
+    <uri>https://github.com/DeviceFarmer</uri>
+  </author>
+  <entry>
+    <title>STF v3.11.0</title>
+    <link href="https://devicefarmer.github.io/news/#v3.11.0"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.11.0"/>
+    <updated>2026-12-02T23:12:09.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.11.0</id>
+    <content type="html">&lt;ul&gt;
+&lt;li&gt;build(deps): bump the npm-minor-and-patch group with 4 updates by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1185&quot;&gt;#1185&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(install): stop installs hanging on small APKs, missing Content-Length and stalled transfers by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1187&quot;&gt;#1187&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(android): add foldable posture controls by @mdub1na in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1175&quot;&gt;#1175&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps): bump the npm-minor-and-patch group with 9 updates by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1192&quot;&gt;#1192&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps): bump the npm-minor-and-patch group with 5 updates by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1195&quot;&gt;#1195&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps): bump cross-spawn from 7.0.6 to 7.1.2 by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1196&quot;&gt;#1196&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps): bump engine.io from 6.6.11 to 6.6.13 by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1197&quot;&gt;#1197&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Updates for project STF by @transifex-integration[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1190&quot;&gt;#1190&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(storage): delete temporary APK after reading its manifest by @dlstjd0237 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1191&quot;&gt;#1191&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(api): allow manual usage for API reservations by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1198&quot;&gt;#1198&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(control): reconnect cleanly after &amp;quot;Restart and Keep Device&amp;quot; by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1188&quot;&gt;#1188&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build: move the runtime and CI to Node.js 26 (LTS) by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1186&quot;&gt;#1186&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(connect): reject ADB keys registered to another account and notify UI by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1189&quot;&gt;#1189&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Updates for project STF by @transifex-integration[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1199&quot;&gt;#1199&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps-dev): bump the npm-minor-and-patch group with 5 updates by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1200&quot;&gt;#1200&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps-dev): bump terser from 5.51.2 to 5.51.4 by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1203&quot;&gt;#1203&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps): bump node-forge from 1.4.3 to 1.4.4 by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1202&quot;&gt;#1202&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;ci(helm): let each release set the chart&amp;#39;s default image by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1204&quot;&gt;#1204&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(api): enforce the admin check for browser-session requests by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1205&quot;&gt;#1205&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;New Contributors&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;@dlstjd0237 made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1191&quot;&gt;#1191&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/DeviceFarmer/stf/compare/v3.10.0...v3.11.0&quot;&gt;&lt;code&gt;v3.10.0...v3.11.0&lt;/code&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.10.0</title>
+    <link href="https://devicefarmer.github.io/news/#v3.10.0"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.10.0"/>
+    <updated>2026-11-27T00:03:04.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.10.0</id>
+    <content type="html">&lt;ul&gt;
+&lt;li&gt;feat(automation): add read-only viewing of automated devices by @mdub1na in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1053&quot;&gt;#1053&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Updates for project STF by @transifex-integration[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1065&quot;&gt;#1065&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps): bump url-join from 5.1.1 to 6.0.0 by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1066&quot;&gt;#1066&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;ci: harden Playwright setup, SIM boot race, and Android AVD jobs by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1107&quot;&gt;#1107&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps): bump minimatch from 10.2.6 to 11.0.3 by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1108&quot;&gt;#1108&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Preserve gesture order across processors by @mdub1na in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1069&quot;&gt;#1069&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Keep iOS WDA sessions alive during slow Appium commands by @mdub1na in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1068&quot;&gt;#1068&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Add a Kubernetes Helm chart by @mdub1na in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1067&quot;&gt;#1067&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build: drop outDir from lib/tsconfig.json so CodeQL scans lib/ by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1110&quot;&gt;#1110&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;chore(deps): bump @devicefarmer helper packages by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1111&quot;&gt;#1111&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(device): handle zero-DPI headless displays without Infinity size errors by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1115&quot;&gt;#1115&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(api): include description in getUser response by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1113&quot;&gt;#1113&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(websocket): prevent MaxListenersExceededWarning and refcount channel subscriptions by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1114&quot;&gt;#1114&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(pathutil): resolve hoisted dependencies from ancestor node_modules by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1112&quot;&gt;#1112&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(browsers): replace stf-browser-db with curated official SVGs and trademark notice by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1116&quot;&gt;#1116&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(auth-oauth2): mount session middleware when --oauth-state is enabled by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1117&quot;&gt;#1117&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(auth): add configurable --cookie-same-site and --cookie-secure for iframe embeds by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1118&quot;&gt;#1118&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(screen): handle screen WebSocket error events without crashing worker by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1119&quot;&gt;#1119&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(auth): never redirect to a protocol-relative URL after login by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1121&quot;&gt;#1121&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Reduce the Ubuntu runtime image with multi-stage builds by @mdub1na in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1070&quot;&gt;#1070&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(ui): automatically reconnect Socket.IO, device trackers, and control stream on restart by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1120&quot;&gt;#1120&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps-dev): bump jsdom from 30.1.3 to 31.0.0 by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1122&quot;&gt;#1122&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Require both architecture digests before publishing Docker tags by @mdub1na in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1123&quot;&gt;#1123&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;docs(api): document GET /user/devices/{serial} and GET /user/accessTokens (&lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/783&quot;&gt;#783&lt;/a&gt;) by @jeffrey-graham in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1109&quot;&gt;#1109&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;docs: document --cookie-same-site and --cookie-secure by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1126&quot;&gt;#1126&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;docs(browsers): make browser icon attribution match the fetch tool by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1127&quot;&gt;#1127&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(auth): reject --cookie-same-site none when COOKIE_SECURE=false by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1128&quot;&gt;#1128&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build: track package-lock.json and install with npm ci by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1129&quot;&gt;#1129&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps): bump the npm-minor-and-patch group with 3 updates by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1130&quot;&gt;#1130&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(deps): clear the transitive dependency alerts by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1131&quot;&gt;#1131&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps): bump the npm-minor-and-patch group with 5 updates by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1133&quot;&gt;#1133&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(clipboard): read the clipboard through the agent on Android 10+ by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1132&quot;&gt;#1132&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps-dev): bump @tabler/icons-react from 3.51.0 to 3.52.0 in the npm-minor-and-patch group by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1137&quot;&gt;#1137&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(ios)!: use CoreDevice on iOS 27+ with WDA for earlier versions by @mdub1na in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1124&quot;&gt;#1124&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix: relaunch the dead agent and deliver the device.identify reply by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1134&quot;&gt;#1134&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Updates for project STF by @transifex-integration[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1138&quot;&gt;#1138&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(websocket): wait for the user&amp;#39;s own join to persist before denying by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1135&quot;&gt;#1135&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;docs(browsers): take the DuckDuckGo icon from its Apache-2.0 Android repo by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1141&quot;&gt;#1141&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(processor): keep a late leave from freeing a device that was taken again by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1140&quot;&gt;#1140&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;docs(browsers): take the DuckDuckGo icon as an SVG instead of converting it by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1142&quot;&gt;#1142&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(websocket): require ownership for every Android device command by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1143&quot;&gt;#1143&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps-dev): bump the npm-minor-and-patch group with 5 updates by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1144&quot;&gt;#1144&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat: report SIM card changes to a webhook by @metatrongya in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1139&quot;&gt;#1139&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(coordinator): add persistent device leases for Appium by @mdub1na in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1125&quot;&gt;#1125&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Updates for project STF by @transifex-integration[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1147&quot;&gt;#1147&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(ui): animate the device list Customize button by @mdub1na in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1146&quot;&gt;#1146&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps): bump the npm-minor-and-patch group with 4 updates by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1148&quot;&gt;#1148&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;docs: ship the full Apache-2.0 text in LICENSE and move notices to NOTICE by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1150&quot;&gt;#1150&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;docs(deployment): give all stf-auth unit examples access to RethinkDB by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1149&quot;&gt;#1149&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;docs: document device states (&lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/677&quot;&gt;#677&lt;/a&gt;) by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1151&quot;&gt;#1151&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(ui): add smooth navigation and theme transitions by @mdub1na in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1152&quot;&gt;#1152&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(ios): report recovering after an accepted restart or power off by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1154&quot;&gt;#1154&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(provider): register devices in unknown adb states (recovery, no permissions, …) by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1156&quot;&gt;#1156&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Fix using for absent devices, require online status to reserve, drop unused ready state by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1157&quot;&gt;#1157&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;docs(api): describe the device object in the Swagger spec by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1155&quot;&gt;#1155&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(processor): restore a rebooted device with its usage and timeout by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1158&quot;&gt;#1158&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(ui): use the DeviceFarmer logo in STF by @mdub1na in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1145&quot;&gt;#1145&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps): bump the npm-minor-and-patch group with 8 updates by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1159&quot;&gt;#1159&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps-dev): bump z-schema from 6.0.2 to 12.7.0 by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1160&quot;&gt;#1160&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps-dev): bump js-yaml from 4.3.2 to 5.5.0 by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1161&quot;&gt;#1161&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(install): retry after uninstall on INSTALL_FAILED_UPDATE_INCOMPATIBLE by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1162&quot;&gt;#1162&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(device): reply to identify only after the identify screen shows by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1163&quot;&gt;#1163&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps): bump DeviceFarmer helper packages by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1164&quot;&gt;#1164&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps): bump the npm-minor-and-patch group with 10 updates by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1165&quot;&gt;#1165&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(ios): show WDA expiry and support on-demand renewal by @mdub1na in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1153&quot;&gt;#1153&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix: keep a rebooting device for its previous user in the web UI by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1167&quot;&gt;#1167&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;docs(coordinator): say how to generate project tokens by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1168&quot;&gt;#1168&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(install): push the APK again before retrying after uninstall by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1170&quot;&gt;#1170&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(websocket): keep a late leave from cancelling a newer invite by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1171&quot;&gt;#1171&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(ios): stop the old CoreDevice stream when a screen session ends by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1172&quot;&gt;#1172&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Updates for project STF by @transifex-integration[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1173&quot;&gt;#1173&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps-dev): bump @tanstack/react-query from 5.108.2 to 5.108.3 in the npm-minor-and-patch group by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1174&quot;&gt;#1174&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;build(deps): bump @devicefarmer/adbkit to 4.2.1 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1176&quot;&gt;#1176&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(control): keep typing hotkeys out of text fields by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1177&quot;&gt;#1177&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(ui): simplify iPhone health badges in the device grid by @mdub1na in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1169&quot;&gt;#1169&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(api): list and delete adb public keys, reject keys owned by others by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1178&quot;&gt;#1178&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Updates for project STF by @transifex-integration[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1179&quot;&gt;#1179&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix: adb key API review follow-ups by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1180&quot;&gt;#1180&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(ios): sleep the screen between device reservations by @mdub1na in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1166&quot;&gt;#1166&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(ios): find the WDA profile when Xcode signed it with a wildcard App ID by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1181&quot;&gt;#1181&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Updates for project STF by @transifex-integration[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1182&quot;&gt;#1182&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(app): serve the UI entry bundle with a content-based ETag by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1183&quot;&gt;#1183&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;New Contributors&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;@jeffrey-graham made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1109&quot;&gt;#1109&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;@metatrongya made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1139&quot;&gt;#1139&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/DeviceFarmer/stf/compare/v3.9.0...v3.10.0&quot;&gt;&lt;code&gt;v3.9.0...v3.10.0&lt;/code&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.9.0</title>
+    <link href="https://devicefarmer.github.io/news/#v3.9.0"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.9.0"/>
+    <updated>2026-10-26T21:08:30.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.9.0</id>
+    <content type="html">&lt;ul&gt;
+&lt;li&gt;Replace the AngularJS web UI with React by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1027&quot;&gt;#1027&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix: name downloaded screenshots after the resource instead of undefined by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1029&quot;&gt;#1029&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump typescript to 7.0.2 by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1030&quot;&gt;#1030&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(ci): skip stale CI reports instead of failing by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1039&quot;&gt;#1039&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Migrate the repo to TypeScript by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1031&quot;&gt;#1031&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump @types/yauzl from 2.10.3 to 3.4.0 by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1042&quot;&gt;#1042&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump @types/node to 26.6.3 by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1044&quot;&gt;#1044&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Sync translations with Transifex and complete all languages by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1038&quot;&gt;#1038&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Check translations in CI and sync them through the Transifex GitHub integration by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1040&quot;&gt;#1040&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Point the Transifex CLI at the integration&amp;#39;s resource by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1046&quot;&gt;#1046&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Updates for project STF by @transifex-integration[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1047&quot;&gt;#1047&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(install): wait for the pushed APK to reach full size before installing by @jozenstar in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1045&quot;&gt;#1045&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Ship the web UI in arm64 Docker images by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1049&quot;&gt;#1049&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump url-join from 5.0.0 to 5.1.1 by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1050&quot;&gt;#1050&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(ios): add experimental Linux iPhone support by @mdub1na in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1048&quot;&gt;#1048&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;ci(android): retry the SDK installs before the emulator action by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1051&quot;&gt;#1051&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Updates for project STF by @transifex-integration[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1052&quot;&gt;#1052&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;docs: present Compose as the main deployment route by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1054&quot;&gt;#1054&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;refactor: bring the browser, app store and wiki data into stf by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1055&quot;&gt;#1055&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(device): pick the screen grabber automatically by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1056&quot;&gt;#1056&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(local): pass serial filter through to the provider by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1057&quot;&gt;#1057&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(deps): move to adbkit 4, adbkit-apkreader 4 and stf-syrup 2 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1058&quot;&gt;#1058&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump Node to 22.23.4 for CVE-2026-111497 by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1059&quot;&gt;#1059&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump gettext-parser from 9.1.1 to 10.0.0 by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1060&quot;&gt;#1060&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(deps): depend on @types/debug directly by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1062&quot;&gt;#1062&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;ci(docker): give the workflow a read-only token by default by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1063&quot;&gt;#1063&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(device): move to stf-device-db 2.0.0 and show hardware specs by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1061&quot;&gt;#1061&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;New Contributors&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;@transifex-integration[bot] made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1047&quot;&gt;#1047&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;@jozenstar made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1045&quot;&gt;#1045&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;@mdub1na made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1048&quot;&gt;#1048&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/DeviceFarmer/stf/compare/v3.8.0...v3.9.0&quot;&gt;&lt;code&gt;v3.8.0...v3.9.0&lt;/code&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.8.0</title>
+    <link href="https://devicefarmer.github.io/news/#v3.8.0"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.8.0"/>
+    <updated>2026-09-23T23:00:23.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.8.0</id>
+    <content type="html">&lt;ul&gt;
+&lt;li&gt;feat(api): add an admin only Prometheus metrics endpoint by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/893&quot;&gt;#893&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump minitouch-prebuilt to 1.3.1 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/894&quot;&gt;#894&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Use minirev-prebuilt package instead of vendored binaries by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/895&quot;&gt;#895&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump minitouch-prebuilt to 1.3.2 by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/896&quot;&gt;#896&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Fix the specs that could never run, and run them from npm test by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/897&quot;&gt;#897&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Add a GitHub Actions test matrix for Android 5.0 to 16 by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/898&quot;&gt;#898&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Fix validateDate reading the global event instead of its parameter by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/909&quot;&gt;#909&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Stop the Enable KVM step racing udev by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/910&quot;&gt;#910&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Take eslint from 173 warnings to zero by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/911&quot;&gt;#911&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Replace the for..in in urlutil.addParams with Object.assign by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/915&quot;&gt;#915&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Un-mute the six autofixable rules res/ had muted by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/914&quot;&gt;#914&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Un-mute the last four rules res/.eslintrc had muted by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/916&quot;&gt;#916&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Select on focus in textFocusSelect, and stop clobbering drag-selects by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/917&quot;&gt;#917&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Reset the ADB key form when the add panel closes by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/918&quot;&gt;#918&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Turn the store account sign in spinner back on by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/919&quot;&gt;#919&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Wait for control instead of retrying on a timer in RemoteDebugCtrl by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/920&quot;&gt;#920&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Stop the uninstall button opening the accordion it sits in by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/921&quot;&gt;#921&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Depend on stfservice-prebuilt instead of vendoring the APK by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/922&quot;&gt;#922&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Move the version update wiring out of the socket factory by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/923&quot;&gt;#923&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Report an emulator teardown hang as a warning, not a silent timeout by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/924&quot;&gt;#924&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Drop the onLoadEvent directive rather than test dead code by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/925&quot;&gt;#925&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Add Android 16.1 and 17 legs by updating cmdline-tools by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/928&quot;&gt;#928&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Do not let one shutdown observer keep a unit alive by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/929&quot;&gt;#929&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Clear ready when a device goes absent by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/930&quot;&gt;#930&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Collapse the owned-device preamble and the auto-group envelope by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/931&quot;&gt;#931&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Cut releases from a workflow instead of the Releases UI by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/927&quot;&gt;#927&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Restore a device to its owner after a reboot, opt in by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/932&quot;&gt;#932&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Drop the language provider that nothing reads by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/934&quot;&gt;#934&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump protobufjs from 5.0.3 to 8.8.0 by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/935&quot;&gt;#935&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Consolidate the dependabot bumps that hold the test baseline by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/936&quot;&gt;#936&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump eslint to 10 and migrate to flat config by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/937&quot;&gt;#937&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Drop the dead NativeUrlService by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/942&quot;&gt;#942&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Save logs in the format the save-log modal shows by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/943&quot;&gt;#943&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Consolidate the remaining dependabot bumps and raise the Node floor by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/945&quot;&gt;#945&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Drop the niceTab directive that renders nothing by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/944&quot;&gt;#944&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Pick a fast apt mirror in CI instead of hardcoding one by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/950&quot;&gt;#950&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Stop the fatal-message modal leaking its device-info interval by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/951&quot;&gt;#951&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Put the device name in the browser tab title by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/953&quot;&gt;#953&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Remember and aspect lock the standalone window geometry by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/952&quot;&gt;#952&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Retry the flaky halves of CI instead of widening the token by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/954&quot;&gt;#954&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Consolidate eight of the ten new dependabot bumps by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/965&quot;&gt;#965&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Call the EventEmitter constructor so eventemitter3 5 can register devices by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/966&quot;&gt;#966&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Make install from URL work, on both storage backends by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/969&quot;&gt;#969&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Consolidate eight of the nine new dependabot bumps by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/980&quot;&gt;#980&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump yargs from 7.1.2 to 18.1.0 by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/982&quot;&gt;#982&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Migrate to bluebird 3 and keep stf local exiting cleanly by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/967&quot;&gt;#967&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Cover the mock auth unit&amp;#39;s basic auth path by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/981&quot;&gt;#981&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Post the CI report on pull requests from forks by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/983&quot;&gt;#983&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Drop the unreferenced request-progress dependency by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/986&quot;&gt;#986&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Fix three small defects found while upstreaming by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/985&quot;&gt;#985&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Consolidate all 10 Dependabot upgrades from 16 September by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/998&quot;&gt;#998&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Stop clearing ready when a device goes absent by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/997&quot;&gt;#997&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Run separate STF services in Compose with Android 16 CI by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/999&quot;&gt;#999&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Consolidate all 10 Dependabot upgrades from 17 September by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1011&quot;&gt;#1011&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump imports-loader from 4.0.1 to 5.0.0 by @dependabot[bot] in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1012&quot;&gt;#1012&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update stfservice-prebuilt version to 2.5.8 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1013&quot;&gt;#1013&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Delete semaphore CI directory by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1014&quot;&gt;#1014&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Serve fonts and images as webpack assets, not url-loader by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1015&quot;&gt;#1015&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Fill the blank IMEI, IMSI, ICCID and Number rows by asking the shell agent by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1000&quot;&gt;#1000&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Remember selected tabs and support bottom tab placement by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1016&quot;&gt;#1016&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Preserve device thumbnail aspect ratios in icon view by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1017&quot;&gt;#1017&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Disable ES modules in html-loader to fix [object Module] template rendering by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1020&quot;&gt;#1020&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bound emulator shutdown in Android CI by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1019&quot;&gt;#1019&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix: replace deprecated Promise.defer() and Promise.settle() with new Promise() by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1018&quot;&gt;#1018&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Take csurf&amp;#39;s default export so the app and auth units start by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1021&quot;&gt;#1021&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(ci): retry the whole adb root block in the Compose leg by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1022&quot;&gt;#1022&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix: pick repeated upload fields by submission order, not completion order by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1023&quot;&gt;#1023&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix: accept both csurf export shapes across the declared range by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1024&quot;&gt;#1024&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix: accept known adb keys on signature so adb connect stops reporting failure by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/1025&quot;&gt;#1025&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/DeviceFarmer/stf/compare/v3.7.9...v3.8.0&quot;&gt;&lt;code&gt;v3.7.9...v3.8.0&lt;/code&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.7.9</title>
+    <link href="https://devicefarmer.github.io/news/#v3.7.9"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.7.9"/>
+    <updated>2026-07-08T21:52:18.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.7.9</id>
+    <content type="html">&lt;h2&gt;What&amp;#39;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Update OS image from ubuntu2204 to ubuntu2404 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/891&quot;&gt;#891&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update @devicefarmer/adbkit dependency version to 3.3.9 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/890&quot;&gt;#890&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/DeviceFarmer/stf/compare/v3.7.8...v3.7.9&quot;&gt;&lt;code&gt;v3.7.8...v3.7.9&lt;/code&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.7.8</title>
+    <link href="https://devicefarmer.github.io/news/#v3.7.8"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.7.8"/>
+    <updated>2026-06-30T11:26:45.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.7.8</id>
+    <content type="html">&lt;h2&gt;What&amp;#39;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Update version to 3.7.7 in package.json by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/871&quot;&gt;#871&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix response status code of the createUserAccessToken API in swagger file. by @cpascal in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/872&quot;&gt;#872&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix: Promise.settle&amp;#39;s parameter in stream.js by @chujDK in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/875&quot;&gt;#875&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update OS image from ubuntu2204 to ubuntu2404 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/886&quot;&gt;#886&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update OS image from Ubuntu 20.04 to 22.04 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/885&quot;&gt;#885&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix: recover devices stuck after losing the registration ack by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/888&quot;&gt;#888&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump version from 3.7.7 to 3.7.8 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/889&quot;&gt;#889&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;New Contributors&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;@cpascal made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/872&quot;&gt;#872&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;@chujDK made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/875&quot;&gt;#875&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/DeviceFarmer/stf/compare/v3.7.7...v3.7.8&quot;&gt;&lt;code&gt;v3.7.7...v3.7.8&lt;/code&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.7.7</title>
+    <link href="https://devicefarmer.github.io/news/#v3.7.7"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.7.7"/>
+    <updated>2025-07-23T11:45:19.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.7.7</id>
+    <content type="html">&lt;h2&gt;What&amp;#39;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Update APK to 2.5.4 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/861&quot;&gt;#861&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix security issues by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/863&quot;&gt;#863&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update STFService APK to 2.5.5 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/870&quot;&gt;#870&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/DeviceFarmer/stf/compare/v3.7.6...v3.7.7&quot;&gt;&lt;code&gt;v3.7.6...v3.7.7&lt;/code&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.7.6</title>
+    <link href="https://devicefarmer.github.io/news/#v3.7.6"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.7.6"/>
+    <updated>2025-05-23T12:05:30.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.7.6</id>
+    <content type="html">&lt;h2&gt;What&amp;#39;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;add saml audience option and manage required options by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/843&quot;&gt;#843&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;update built-in objects in the database by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/846&quot;&gt;#846&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update supported versions by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/849&quot;&gt;#849&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Add update option to install-packages on npmjs CI by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/856&quot;&gt;#856&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update minicap from 2.7.2 to 2.7.3 by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/857&quot;&gt;#857&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;update Dockerfile for arm64 by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/855&quot;&gt;#855&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat: Display STF version in Web UI by @matanbaruch in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/858&quot;&gt;#858&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;New Contributors&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;@matanbaruch made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/858&quot;&gt;#858&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/DeviceFarmer/stf/compare/v3.7.5...v3.7.6&quot;&gt;&lt;code&gt;v3.7.5...v3.7.6&lt;/code&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.7.5</title>
+    <link href="https://devicefarmer.github.io/news/#v3.7.5"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.7.5"/>
+    <updated>2025-02-28T13:11:26.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.7.5</id>
+    <content type="html">&lt;h2&gt;What&amp;#39;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Update changelog, fix version number consistency by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/842&quot;&gt;#842&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/DeviceFarmer/stf/compare/v3.7.4...v3.7.5&quot;&gt;&lt;code&gt;v3.7.4...v3.7.5&lt;/code&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.7.4</title>
+    <link href="https://devicefarmer.github.io/news/#v3.7.4"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.7.4"/>
+    <updated>2025-02-19T23:50:46.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.7.4</id>
+    <content type="html">&lt;h2&gt;What&amp;#39;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;improve saml authentication by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/836&quot;&gt;#836&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump version to 3.7.4 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/837&quot;&gt;#837&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/DeviceFarmer/stf/compare/v3.7.3...v3.7.4&quot;&gt;&lt;code&gt;v3.7.3...v3.7.4&lt;/code&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.7.3</title>
+    <link href="https://devicefarmer.github.io/news/#v3.7.3"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.7.3"/>
+    <updated>2025-02-11T08:11:44.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.7.3</id>
+    <content type="html">&lt;h2&gt;What&amp;#39;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;fix bug by completing the PR &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/650&quot;&gt;#650&lt;/a&gt; by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/824&quot;&gt;#824&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Add musl installation to Dockerfile by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/826&quot;&gt;#826&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;improve device state consistency by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/831&quot;&gt;#831&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix: remove progressed from call as it prohibits the system from working by @slankes in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/827&quot;&gt;#827&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Log reasons for phone reservation cancellations by @jupe in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/833&quot;&gt;#833&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;New Contributors&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;@slankes made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/827&quot;&gt;#827&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/DeviceFarmer/stf/compare/v3.7.2...v3.7.3&quot;&gt;&lt;code&gt;v3.7.2...v3.7.3&lt;/code&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.7.2</title>
+    <link href="https://devicefarmer.github.io/news/#v3.7.2"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.7.2"/>
+    <updated>2025-01-13T21:56:28.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.7.2</id>
+    <content type="html">&lt;h2&gt;What&amp;#39;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Upgrading STF for security reasons by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/813&quot;&gt;#813&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix all vulnerabilities in the production code by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/817&quot;&gt;#817&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;migrates to webpack 4 to enforce security by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/818&quot;&gt;#818&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;upgrades to webpack 5 to enforce security by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/819&quot;&gt;#819&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Add support for arm64 to Dockerfile by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/821&quot;&gt;#821&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/DeviceFarmer/stf/compare/v3.7.1...v3.7.2&quot;&gt;&lt;code&gt;v3.7.1...v3.7.2&lt;/code&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.7.1</title>
+    <link href="https://devicefarmer.github.io/news/#v3.7.1"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.7.1"/>
+    <updated>2024-09-20T17:07:19.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.7.1</id>
+    <content type="html">&lt;h2&gt;What&amp;#39;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;option to cleanup tmp folder during cleanup phase by @jupe in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/772&quot;&gt;#772&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix SDK&amp;lt;34 STFService installation  by @jupe in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/804&quot;&gt;#804&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix bug on deprecation warning using sass by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/808&quot;&gt;#808&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Release 3.7.1 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/809&quot;&gt;#809&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/DeviceFarmer/stf/compare/v3.7.0...v3.7.1&quot;&gt;&lt;code&gt;v3.7.0...v3.7.1&lt;/code&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.7.0</title>
+    <link href="https://devicefarmer.github.io/news/#v3.7.0"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.7.0"/>
+    <updated>2024-08-12T12:29:01.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.7.0</id>
+    <content type="html">&lt;h2&gt;What&amp;#39;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Update minicap to 2.7.2 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/787&quot;&gt;#787&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update STF Service APK to 2.5.3 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/788&quot;&gt;#788&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix bug on email separator by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/792&quot;&gt;#792&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Allow group name change by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/795&quot;&gt;#795&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Add maintenance banner on UI by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/797&quot;&gt;#797&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix bug on user name management by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/799&quot;&gt;#799&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/DeviceFarmer/stf/compare/v3.6.8...v3.7.0&quot;&gt;&lt;code&gt;v3.6.8...v3.7.0&lt;/code&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.6.8</title>
+    <link href="https://devicefarmer.github.io/news/#v3.6.8"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.6.8"/>
+    <updated>2024-04-04T11:26:22.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.6.8</id>
+    <content type="html">&lt;h2&gt;What&amp;#39;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;grant STFService permissions to be able to use features by @jupe in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/765&quot;&gt;#765&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update STFService.apk to 2.5.2 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/766&quot;&gt;#766&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update version to 3.6.8 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/767&quot;&gt;#767&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/DeviceFarmer/stf/compare/v3.6.7...v3.6.8&quot;&gt;&lt;code&gt;v3.6.7...v3.6.8&lt;/code&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.6.7</title>
+    <link href="https://devicefarmer.github.io/news/#v3.6.7"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.6.7"/>
+    <updated>2024-03-23T16:25:39.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.6.7</id>
+    <content type="html">&lt;h2&gt;What&amp;#39;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Add Dockerfile for arm64 by @im-0 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/712&quot;&gt;#712&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Add more CLI options for &lt;code&gt;stf local&lt;/code&gt; to support reverse proxies by @im-0 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/714&quot;&gt;#714&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Fix the description in Dockerfile-debian-arm64 by @im-0 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/713&quot;&gt;#713&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Fix mobile browser detection so that &amp;quot;Desktop mode&amp;quot; works as expected by @im-0 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/715&quot;&gt;#715&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update STFService.apk to 2.4.12 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/718&quot;&gt;#718&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update STF Service APK to 2.4.12 by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/717&quot;&gt;#717&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump browserify-sign from 4.2.1 to 4.2.2 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/720&quot;&gt;#720&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump word-wrap from 1.2.3 to 1.2.5 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/722&quot;&gt;#722&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump semver from 7.5.1 to 7.5.2 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/721&quot;&gt;#721&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix bug on cookie using https by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/752&quot;&gt;#752&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Implement enable/disable bluetooth of devices by @jupe in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/754&quot;&gt;#754&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update STF service APK to 2.5.0 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/755&quot;&gt;#755&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix syrup require by @jupe in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/756&quot;&gt;#756&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;UI support to cleanup bluetooth bonded devices by @jupe in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/757&quot;&gt;#757&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;options to disable bluetooth and/or clean bonded (paired) devices by @jupe in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/758&quot;&gt;#758&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update STFService APK to 2.5.1 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/761&quot;&gt;#761&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update version to 3.6.7 in package.json by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/762&quot;&gt;#762&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;New Contributors&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;@im-0 made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/712&quot;&gt;#712&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/DeviceFarmer/stf/compare/v3.6.6...v3.6.7&quot;&gt;&lt;code&gt;v3.6.6...v3.6.7&lt;/code&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.6.6</title>
+    <link href="https://devicefarmer.github.io/news/#v3.6.6"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.6.6"/>
+    <updated>2023-08-18T18:39:09.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.6.6</id>
+    <content type="html">&lt;h2&gt;What&amp;#39;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;fix bug on taking control of a device: set a lock for exclusive access by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/650&quot;&gt;#650&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update STF Service APK to 2.4.10 by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/661&quot;&gt;#661&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Explorer directory fix by @tyopoyt in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/670&quot;&gt;#670&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;add support of node version 20.3.0 by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/672&quot;&gt;#672&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;update oauth2 to get contact information by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/673&quot;&gt;#673&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update the documentation of SAML 2.0 authentication by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/675&quot;&gt;#675&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;update saml2 to get contact information and service provider metadata by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/674&quot;&gt;#674&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;cookies&amp;#39; generic removing by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/676&quot;&gt;#676&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix docker url of STF by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/682&quot;&gt;#682&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update dependencies by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/694&quot;&gt;#694&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update STFService app to 2.4.12 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/695&quot;&gt;#695&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Release 3.6.6 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/696&quot;&gt;#696&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;New Contributors&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;@tyopoyt made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/670&quot;&gt;#670&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/DeviceFarmer/stf/compare/v3.6.5...v3.6.6&quot;&gt;&lt;code&gt;v3.6.5...v3.6.6&lt;/code&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.6.5</title>
+    <link href="https://devicefarmer.github.io/news/#v3.6.5"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.6.5"/>
+    <updated>2023-03-30T14:41:20.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.6.5</id>
+    <content type="html">&lt;h2&gt;What&amp;#39;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;stf: Device name related updates by @sirmordred in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/516&quot;&gt;#516&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Fix adbkit API invocations by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/524&quot;&gt;#524&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;use the fork of the please-update-dependencies package by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/522&quot;&gt;#522&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Revert &amp;quot;Fix adbkit API invocations (&lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/524&quot;&gt;#524&lt;/a&gt;)&amp;quot; by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/528&quot;&gt;#528&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix bug on screen grabber management by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/554&quot;&gt;#554&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;add contributors by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/555&quot;&gt;#555&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;add frame rate management by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/558&quot;&gt;#558&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update DEPLOYMENT.md by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/569&quot;&gt;#569&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix deprecated warnings on Buffer class by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/580&quot;&gt;#580&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Upload the ipa files for the iOS platform by @mankoffs in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/583&quot;&gt;#583&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/592&quot;&gt;#592&lt;/a&gt; Fix marketName issue by @jsjs4013 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/593&quot;&gt;#593&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump passport from 0.4.1 to 0.6.0 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/581&quot;&gt;#581&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Fixing the link to get the package swagger-node-runner from ssh to https by @Energoblock in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/607&quot;&gt;#607&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update rethinkdb to 2.4.2 in docker compose sample by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/611&quot;&gt;#611&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Enable device market name by @MykytaIvshkn in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/601&quot;&gt;#601&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;move off screen password autofill by @Ristakis in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/610&quot;&gt;#610&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump moment from 2.29.3 to 2.29.4 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/596&quot;&gt;#596&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update device-db to 1.3.0 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/619&quot;&gt;#619&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump decode-uri-component from 0.2.0 to 0.2.2 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/622&quot;&gt;#622&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump debug from 2.6.9 to 3.1.0 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/627&quot;&gt;#627&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix bug on port forwarding feature by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/629&quot;&gt;#629&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix spelling mistakes in API file by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/630&quot;&gt;#630&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump cookiejar from 2.1.3 to 2.1.4 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/632&quot;&gt;#632&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Release 3.6.5 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/649&quot;&gt;#649&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;New Contributors&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;@sirmordred made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/516&quot;&gt;#516&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;@mankoffs made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/583&quot;&gt;#583&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;@jsjs4013 made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/593&quot;&gt;#593&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;@Energoblock made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/607&quot;&gt;#607&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;@MykytaIvshkn made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/601&quot;&gt;#601&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;@Ristakis made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/610&quot;&gt;#610&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/DeviceFarmer/stf/compare/v3.6.4...v3.6.5&quot;&gt;&lt;code&gt;v3.6.4...v3.6.5&lt;/code&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.6.4</title>
+    <link href="https://devicefarmer.github.io/news/#v3.6.4"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.6.4"/>
+    <updated>2022-04-26T22:18:08.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.6.4</id>
+    <content type="html">&lt;h2&gt;What&amp;#39;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Downgrade adbkit to 2.11.3 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/520&quot;&gt;#520&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/DeviceFarmer/stf/compare/v3.6.3...v3.6.4&quot;&gt;&lt;code&gt;v3.6.3...v3.6.4&lt;/code&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.6.3</title>
+    <link href="https://devicefarmer.github.io/news/#v3.6.3"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.6.3"/>
+    <updated>2022-04-26T18:57:35.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.6.3</id>
+    <content type="html">&lt;h2&gt;What&amp;#39;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Fix build error on arm platform by @C0reFast in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/212&quot;&gt;#212&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Changed ng-context-menu coordinates by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/227&quot;&gt;#227&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;add rest API for update Device note by @jupe in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/222&quot;&gt;#222&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Upgrade to GitHub-native Dependabot by @dependabot-preview in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/239&quot;&gt;#239&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Remove npm install from Debian x64 Dockerfile by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/260&quot;&gt;#260&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Minicap update to support more devices (included Android 12) by @pcrepieux in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/262&quot;&gt;#262&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update STFService APK to 2.4.7 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/265&quot;&gt;#265&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump dns-packet from 1.3.1 to 1.3.4 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/261&quot;&gt;#261&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump @devicefarmer/adbkit-monkey from 1.0.1 to 1.1.0 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/242&quot;&gt;#242&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump hosted-git-info from 2.4.2 to 2.8.9 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/257&quot;&gt;#257&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump url-parse from 1.4.7 to 1.5.1 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/253&quot;&gt;#253&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump gm from 1.23.0 to 1.23.1 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/247&quot;&gt;#247&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump gulp-angular-gettext from 2.2.0 to 2.3.0 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/249&quot;&gt;#249&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump lodash from 4.17.20 to 4.17.21 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/256&quot;&gt;#256&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump url-loader from 0.5.9 to 0.6.2 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/243&quot;&gt;#243&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;[Security] Bump y18n from 3.2.1 to 3.2.2 by @dependabot-preview in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/217&quot;&gt;#217&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump phantomjs-prebuilt from 2.1.14 to 2.1.16 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/241&quot;&gt;#241&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump proxy-addr from 1.1.4 to 2.0.7 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/263&quot;&gt;#263&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump transliteration from 1.6.2 to 2.2.0 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/246&quot;&gt;#246&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump passport-oauth2 from 1.4.0 to 1.5.0 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/269&quot;&gt;#269&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump semver from 5.7.1 to 7.3.5 by @dependabot-preview in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/235&quot;&gt;#235&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump json-loader from 0.5.4 to 0.5.7 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/270&quot;&gt;#270&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump gulp-pug from 3.3.0 to 4.0.1 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/272&quot;&gt;#272&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump template-html-loader from 0.0.3 to 0.0.4 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/277&quot;&gt;#277&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump gulp-jsonlint from 1.2.0 to 1.3.2 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/275&quot;&gt;#275&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;--net host is no longer needed for stf-provider by @petemyron in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/165&quot;&gt;#165&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump serve-favicon from 2.4.3 to 2.5.0 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/285&quot;&gt;#285&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump style-loader from 0.13.2 to 0.23.1 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/274&quot;&gt;#274&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump karma-chrome-launcher from 2.2.0 to 3.1.0 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/276&quot;&gt;#276&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump karma-junit-reporter from 1.2.0 to 2.0.1 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/287&quot;&gt;#287&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump openid from 2.0.6 to 2.0.9 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/288&quot;&gt;#288&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Add cmake to main Dockerfile by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/292&quot;&gt;#292&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump path-parse from 1.0.5 to 1.0.7 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/308&quot;&gt;#308&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump url-parse from 1.5.1 to 1.5.3 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/310&quot;&gt;#310&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump jszip from 3.2.2 to 3.7.1 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/309&quot;&gt;#309&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update STFService.apk to 2.4.8 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/328&quot;&gt;#328&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;upgrade from stretch to buster the Docker image for x86_64 by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/385&quot;&gt;#385&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;upgrade from stretch to buster the Docker image for armhf by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/386&quot;&gt;#386&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump axios from 0.21.1 to 0.21.4 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/330&quot;&gt;#330&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump follow-redirects from 1.14.4 to 1.14.7 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/401&quot;&gt;#401&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump passport-oauth2 from 1.5.0 to 1.6.1 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/329&quot;&gt;#329&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;update minicap-prebuilt version to 2.7.1 by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/405&quot;&gt;#405&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;:bug: Fix: Increase PID retrieval timeout for edge-cases by @mark-omarov in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/419&quot;&gt;#419&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump follow-redirects from 1.14.7 to 1.14.8 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/435&quot;&gt;#435&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump simple-get from 3.1.0 to 3.1.1 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/436&quot;&gt;#436&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump url-parse from 1.5.3 to 1.5.7 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/443&quot;&gt;#443&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Fix deploy to dockerhub by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/448&quot;&gt;#448&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update STF Service APK to v2.4.9 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/482&quot;&gt;#482&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;upgrade node to latest version v17.9.0 by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/500&quot;&gt;#500&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;update semaphore files for consistency with upgrading node to latest tag by @denis99999 in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/505&quot;&gt;#505&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Bump aws-sdk from 2.1110.0 to 2.1117.0 by @dependabot in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/511&quot;&gt;#511&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Release 3.6.2 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/515&quot;&gt;#515&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Downgrade adbkit to 3.2.1 by @koral-- in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/519&quot;&gt;#519&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;New Contributors&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;@C0reFast made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/212&quot;&gt;#212&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;@jupe made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/222&quot;&gt;#222&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;@pcrepieux made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/262&quot;&gt;#262&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;@dependabot made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/261&quot;&gt;#261&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;@petemyron made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/165&quot;&gt;#165&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;@mark-omarov made their first contribution in &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/419&quot;&gt;#419&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href=&quot;https://github.com/DeviceFarmer/stf/compare/v3.6.1...v3.6.3&quot;&gt;&lt;code&gt;v3.6.1...v3.6.3&lt;/code&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.6.1</title>
+    <link href="https://devicefarmer.github.io/news/#v3.6.1"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.6.1"/>
+    <updated>2021-03-10T23:45:59.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.6.1</id>
+    <content type="html">&lt;ul&gt;
+&lt;li&gt;Revert adbkit upgrade&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.6.0</title>
+    <link href="https://devicefarmer.github.io/news/#v3.6.0"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.6.0"/>
+    <updated>2021-03-09T18:46:49.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.6.0</id>
+    <content type="html">&lt;ul&gt;
+&lt;li&gt;Fix AAB installation fails when /tmp is on different mountpoint than storage-temp save directory &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/139&quot;&gt;#139&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Update dependency versions, including adbkit rewritten in TypeScript&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+  </entry>
+  <entry>
+    <title>STF v3.5.0</title>
+    <link href="https://devicefarmer.github.io/news/#v3.5.0"/>
+    <link rel="related" href="https://github.com/DeviceFarmer/stf/releases/tag/v3.5.0"/>
+    <updated>2020-10-18T02:32:11.000Z</updated>
+    <id>https://github.com/DeviceFarmer/stf/releases/tag/v3.5.0</id>
+    <content type="html">&lt;h3&gt;Fixes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Update dependency versions&lt;/li&gt;
+&lt;li&gt;Fix minicap disconnection on getting file &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/97&quot;&gt;#97&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Fix icons displaying &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/59&quot;&gt;#59&lt;/a&gt;. Thanks @Cookies52!&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Enhancements&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Add .aab installation support &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/103&quot;&gt;#103&lt;/a&gt;. Thanks @nghiaviminh!&lt;/li&gt;
+&lt;li&gt;Change jpeg-turbo dependency to &lt;code&gt;@julusian/jpeg-turbo&lt;/code&gt; &lt;a href=&quot;https://github.com/DeviceFarmer/stf/pull/90&quot;&gt;#90&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Add Android 11 support&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Open STF superseded by Device Farmer</title>
+    <link href="https://devicefarmer.github.io/2020/07/10/rebranding/"/>
+    <updated>2020-07-10T23:36:24.000Z</updated>
+    <id>https://devicefarmer.github.io/2020/07/10/rebranding</id>
+    <content type="html">&lt;p&gt;Active development of Open STF project has been moved to Device Farmer.&lt;/p&gt;&lt;p&gt;Check out the &lt;a href=&quot;https://github.com/DeviceFarmer/stf#devicefarmer-vs-openstf-faq&quot;&gt;readme&lt;/a&gt; for more info.&lt;/p&gt;</content>
+  </entry>
+</feed>
