@@ -1,0 +1,546 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>CI | DeviceFarmer</title><link rel="canonical" href="https://devicefarmer.github.io/pr-preview/pr-28/docs/ci/"/><link rel="sitemap" href="/pr-preview/pr-28/sitemap-index.xml"/><link rel="alternate" type="application/atom+xml" title="DeviceFarmer News &amp; Releases (Atom)" href="https://devicefarmer.github.io/pr-preview/pr-28/atom.xml"/><link rel="alternate" type="application/feed+json" title="DeviceFarmer News &amp; Releases (JSON Feed)" href="https://devicefarmer.github.io/pr-preview/pr-28/feed.json"/><link rel="shortcut icon" href="/pr-preview/pr-28/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="CI"/><meta property="og:type" content="article"/><meta property="og:url" content="https://devicefarmer.github.io/pr-preview/pr-28/docs/ci/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Self-hosted, open-source device farm: control real Android and iOS devices from a browser."/><meta property="og:site_name" content="DeviceFarmer"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Self-hosted, open-source device farm: control real Android and iOS devices from a browser."/><meta name="robots" content="noindex, nofollow"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/pr-preview/pr-28/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/pr-preview/pr-28/_astro/middleware.ChYfWP6V.css"><script type="module" src="/pr-preview/pr-28/_astro/page.BBhK4Yit.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/pr-preview/pr-28/" class="site-title sl-flex" data-astro-cid-6rvad3va><img alt="DeviceFarmer logo" src="/pr-preview/pr-28/_astro/logo-devicefarmer.DYegi_Iu.svg" width="512" height="512" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>DeviceFarmer</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/pr-preview/pr-28/_astro/Search.astro_astro_type_script_index_0_lang.D1_d8Qeh.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj><a href="https://github.com/DeviceFarmer/stf" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){document.querySelectorAll(`starlight-theme-select select`).forEach(t=>{t.value=e}),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="07s6ute" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/quick-start/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Quick start</span></a></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Get started</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/why/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Why STF?</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/docker-compose/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Docker Compose</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/deployment/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Systemd deployment</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Use</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/device-states/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Device states</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/vnc/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>VNC</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/adb-gateway/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>ADB gateway &amp; stc</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Automate</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/api/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>REST API &amp; Swagger</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/coordinator/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Coordinator (Appium / Grid)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/automation-viewer/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Automation viewer</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Platforms</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/ios-provider/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>iOS provider (beta)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/android-h264-screen/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Android H.264 screen</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Operate</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/metrics/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prometheus metrics</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/ci/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>CI</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Contribute</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/translating/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Translating</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/credits/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Credits</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/ecosystem/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Ecosystem</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/news/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>News</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/community/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Community &amp; support</span></a></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><a href="https://github.com/DeviceFarmer/stf" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-runs" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What runs</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-component-tier" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The component tier</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-android-matrix" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The Android matrix</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-second-session" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The second session</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#android-41-to-44-are-parked-and-it-is-not-the-emulators-fault" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Android 4.1 to 4.4 are parked, and it is not the emulator’s fault</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#minor-versioned-levels-need-current-cmdline-tools" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Minor-versioned levels need current cmdline-tools</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#rotation-control-is-dead-on-api-29-and-up-and-no-check-catches-it" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Rotation control is dead on API 29 and up, and no check catches it</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-coordinator" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The coordinator</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#running-the-tests-locally" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Running the tests locally</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-report" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The report</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#flakes" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Flakes</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#debugging-a-failed-leg" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Debugging a failed leg</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#releasing" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Releasing</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/pr-preview/pr-28/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-runs" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What runs</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-component-tier" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The component tier</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-android-matrix" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The Android matrix</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-second-session" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The second session</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#android-41-to-44-are-parked-and-it-is-not-the-emulators-fault" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Android 4.1 to 4.4 are parked, and it is not the emulator’s fault</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#minor-versioned-levels-need-current-cmdline-tools" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Minor-versioned levels need current cmdline-tools</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#rotation-control-is-dead-on-api-29-and-up-and-no-check-catches-it" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Rotation control is dead on API 29 and up, and no check catches it</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-coordinator" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The coordinator</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#running-the-tests-locally" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Running the tests locally</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-report" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The report</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#flakes" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Flakes</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#debugging-a-failed-leg" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Debugging a failed leg</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#releasing" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Releasing</span></a></li></ul></nav></starlight-toc><script type="module" src="/pr-preview/pr-28/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>CI</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><aside aria-label="Changed since the latest release" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>Changed since the latest release</p><div class="starlight-aside__content"><p>These docs follow the <code dir="auto">master</code> branch of STF. This page changed after <a href="https://github.com/DeviceFarmer/stf/releases/tag/v3.11.0">v3.11.0</a>, so parts of it may describe features that are not released yet. See <a href="/pr-preview/pr-28/news/#unreleased">what is not released yet</a> and <a href="https://github.com/DeviceFarmer/stf/commits/master/doc/ci.md">the page’s history</a>.</p></div></aside>
+<p><code dir="auto">.github/workflows/ci.yml</code> runs on every pull request and on pushes to
+<code dir="auto">master</code>. Everything runs on <code dir="auto">ubuntu-24.04</code> and needs no secrets: the only
+token involved is the automatic <code dir="auto">GITHUB_TOKEN</code>, used to post the report.</p>
+<p><code dir="auto">.github/workflows/docker.yml</code> builds the images on the same events, and
+<code dir="auto">prepare-release.yml</code> and <code dir="auto">release.yml</code> cut a release between them. Neither
+holds a stored credential either: both registries are reached over OIDC,
+described under Releasing below.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-runs">What runs</h2><a class="sl-anchor-link" href="#what-runs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What runs”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>What it proves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">plan</code></td>
+<td><code dir="auto">.github/android-matrix.json</code> is well formed, and produces the Android matrix</td>
+</tr>
+<tr>
+<td><code dir="auto">build</code></td>
+<td><code dir="auto">npm ci</code> and the webpack bundle all succeed, and <code dir="auto">stf -V</code> runs</td>
+</tr>
+<tr>
+<td><code dir="auto">lint</code></td>
+<td><code dir="auto">node build.mts lint</code> (eslint over <code dir="auto">lib/</code>, the React/TypeScript UI in <code dir="auto">res/app/src</code>, root JS, a <code dir="auto">tsc</code> typecheck, plus jsonlint)</td>
+</tr>
+<tr>
+<td><code dir="auto">unit</code></td>
+<td><code dir="auto">mocha</code> over <code dir="auto">test/</code> (<code dir="auto">lib/util</code>, <code dir="auto">lib/wire</code>)</td>
+</tr>
+<tr>
+<td><code dir="auto">component</code></td>
+<td><code dir="auto">vitest</code> + jsdom over the UI specs in <code dir="auto">res/app/src/**/*.test.ts(x)</code></td>
+</tr>
+<tr>
+<td><code dir="auto">integration</code></td>
+<td><code dir="auto">stf local</code> boots against a RethinkDB service, fake devices round-trip through STF’s own db layer, the Playwright web UI suite passes without any device, and maintenance mode, usage history, metrics and the cookie options work on a running STF (<code dir="auto">test/playwright/device-less</code>, <code dir="auto">cookie-leg.sh</code>)</td>
+</tr>
+<tr>
+<td><code dir="auto">android</code> (matrix)</td>
+<td>one leg per Android release from 5.0 to 16: boot an emulator, attach <code dir="auto">stf local</code> to it, and drive it from the browser</td>
+</tr>
+<tr>
+<td><code dir="auto">report</code></td>
+<td>aggregates everything into one sticky PR comment</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="the-component-tier">The component tier</h3><a class="sl-anchor-link" href="#the-component-tier"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The component tier”</span></a></div>
+<p><code dir="auto">npm run test:component</code> runs Vitest with jsdom over <code dir="auto">res/app/src/**/*.test.ts(x)</code>.
+It covers the protocol pieces the UI cannot work without (the <code dir="auto">tx.*</code> transaction
+ordering, device state derivation, screen scaling math, translation lookup) and
+pure feature logic such as the logcat filters. It needs no browser, so it runs in
+seconds anywhere; the Playwright tiers are what exercise the rendered UI.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-android-matrix">The Android matrix</h2><a class="sl-anchor-link" href="#the-android-matrix"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The Android matrix”</span></a></div>
+<p>The Android legs, retries and Compose emulator use
+<code dir="auto">.github/scripts/with-emulator-cleanup.sh</code> to stop the emulator after the test
+script and its diagnostics finish. Cleanup limits <code dir="auto">adb emu kill</code> to 10 seconds,
+then allows 10 seconds for QEMU to exit before sending SIGTERM and another
+5 seconds before SIGKILL. It checks that the selected emulator has stopped
+within another 5 seconds and preserves the test script’s exit status. This
+prevents an emulator that acknowledges shutdown but stays alive from holding
+the action open until its 50 minute step timeout.</p>
+<p>Legs come from <code dir="auto">.github/android-matrix.json</code>. To add or change one, edit that
+file only: the matrix is generated from it and the report uses the same file to
+decide which legs were required to report, so the two cannot drift apart. API
+values must be unique. The flip side of that is that deleting a leg also deletes
+it from the required set, so a shrunk matrix still reports all green. <code dir="auto">plan</code>
+only rejects an empty <code dir="auto">include</code> and duplicate API values, it does not enforce a
+minimum.</p>
+<p>Each leg walks these layers in order and records the result of each, so the
+report names the layer that broke rather than showing one opaque cross.
+<code dir="auto">.github/scripts/checks.mts</code> is where they are defined: the order, which ones
+gate a leg, how a failure is worded and the report’s legend all come from there,
+so adding a layer is one edit rather than four.</p>
+<ol>
+<li><code dir="auto">image</code> : a system image is actually published for that API level and arch</li>
+<li><code dir="auto">emulator_boot</code> : the emulator reached <code dir="auto">sys.boot_completed</code> and answers adb</li>
+<li><code dir="auto">stf_device_present</code> : STF’s provider registered the device</li>
+<li><code dir="auto">stf_device_usable</code> : STF marked it present and ready, offered it as
+available, and handed control over</li>
+<li><code dir="auto">subscriber_properties</code> : the SIM identifiers reached the device document</li>
+<li><code dir="auto">screen_stream</code> : minicap frames reached the browser canvas and kept changing</li>
+<li><code dir="auto">touch_roundtrip</code> : a browser tap and swipe showed up in <code dir="auto">getevent</code> on the
+device itself, at the coordinates they were aimed at</li>
+<li><code dir="auto">device_shell</code> : the dashboard shell widget ran a command on it</li>
+<li><code dir="auto">h264_screen</code> : the browser drew the H.264 stream from scrcpy-server, and the
+stream ran without a restart while the test used it. On API 21 and 22 minicap
+may take over if the STF log names an encoder failure</li>
+<li><code dir="auto">file_upload</code> : a file uploaded from the File Explorer arrived unchanged.
+Not gating: on API 24 to 27 its own adb calls fail now and then, probably
+from the missing exit codes described below</li>
+<li><code dir="auto">playwright_ui</code> : the rest of the web UI suite</li>
+<li><code dir="auto">remote_adb</code> : <code dir="auto">adb connect</code> to STF worked as adb on the device does</li>
+<li><code dir="auto">session_cleanup</code> : releasing the device removed what the session left</li>
+</ol>
+<p>A layer that was reached but cannot work on that Android version is recorded as
+<code dir="auto">na: &#x3C;reason></code> rather than as a pass. It does not fail the leg, and the report
+marks it and prints the reason. <code dir="auto">skip</code> still means the leg never got there, which
+does fail it.</p>
+<p>Notes that matter when changing the matrix:</p>
+<ul>
+<li><code dir="auto">default</code> (AOSP) is the smallest image and the only AOSP one published across
+the whole range. Every API from 21 to 36 has one, so the matrix has no gaps.</li>
+<li>API 21 (Android 5.0) is the oldest level that works. Android 4.1 to 4.4 were
+measured, not assumed; see below.</li>
+<li>The legs pass <code dir="auto">profile: pixel_2</code> to the emulator action, which is a 1080x1920
+420dpi screen. Without a profile <code dir="auto">avdmanager</code> builds a 320x640 160dpi display,
+which is smaller than the browser’s device pane, so STF asks minicap for a
+virtual display larger than the real screen. Native minicap ignores that and
+streams at the real size, but the <code dir="auto">app_process</code> grabber used above API 30 puts
+the unscaled capture in the top left of the larger frame, so the STF UI shows
+the device letterboxed with black to the right and below. The painted area
+measured exactly 320/435 of the pane in both axes, which is the ratio of the
+real size to the virtual one. With a display larger than the pane, minicap
+scales down instead and both grabbers agree: <code dir="auto">1080x1920@478x850/0</code>.</li>
+<li>Everything below API 26 runs on the 32 bit <code dir="auto">x86</code> image. API 21 is the first
+level with an <code dir="auto">x86_64</code> image at all, and API 24’s <code dir="auto">x86_64</code> image never reaches
+<code dir="auto">sys.boot_completed</code> on the current emulator binaries; it sat for the full 50
+minute step budget without booting. minicap and minitouch both ship <code dir="auto">x86</code>
+prebuilts, so STF works fine on it.</li>
+<li>The device needs <code dir="auto">adb root</code> before <code dir="auto">stf local</code> starts, because minitouch has
+to open <code dir="auto">/dev/input/event*</code> and on many images the shell user cannot
+(measured on the arm64 ones of API 31, 36 and 37; on 24 to 28 it can).
+Without it every gesture is silently dropped and the device otherwise looks
+healthy. Taking root before STF is watching saves a restart: <code dir="auto">adb root</code>
+restarts adbd, STF drops the device and registers it again with a new worker.</li>
+<li><code dir="auto">@devicefarmer/minicap-prebuilt</code> only ships a native <code dir="auto">minicap.so</code> up to
+<code dir="auto">android-30</code>. Above that, STF’s default <code dir="auto">auto</code> screen grabber goes straight
+to the <code dir="auto">app_process</code> apk grabber.</li>
+<li>A leg whose system image is not published self-skips instead of failing, and
+the report says so. The probe fails open: if <code dir="auto">sdkmanager</code> cannot be read at
+all the leg still runs, because a probe that fails closed would let the whole
+matrix self-skip and report green.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="the-second-session">The second session</h3><a class="sl-anchor-link" href="#the-second-session"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The second session”</span></a></div>
+<p>The Playwright suite needs a root adbd for its touch checks. STF undoes
+<code dir="auto">adb root</code> when a session ends: it restarts adbd, and the device worker with it.
+<code dir="auto">session-checks.mts</code> therefore runs after the suite. It first checks that the
+release did switch adbd back, then takes the device again through the API, as a
+remote user would, and leaves an app, a file and a background process behind. By
+then STF has dropped the device and registered it again. That session is without
+touch on the images where only root can open <code dir="auto">/dev/input</code>, so it must not test it.</p>
+<p>What it expects depends on the API level:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>API 21 to 23</th>
+<th>API 24 and up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">adb root</code></td>
+<td>does nothing, the images run adbd as root from boot</td>
+<td>undone by the release</td>
+</tr>
+<tr>
+<td><code dir="auto">adb features</code> over Remote ADB</td>
+<td>empty</td>
+<td>lists <code dir="auto">shell_v2</code></td>
+</tr>
+<tr>
+<td><code dir="auto">adb shell "exit 7"</code></td>
+<td>exits 0, the old protocol has no exit code</td>
+<td>exits 7</td>
+</tr>
+<tr>
+<td>background process</td>
+<td>started as the shell user with <code dir="auto">su</code>, because STF does not kill root ones it cannot tell from services</td>
+<td>started from a plain <code dir="auto">adb shell</code></td>
+</tr>
+</tbody>
+</table>
+<p>adbd on Android 7 and 8 now and then ends an <code dir="auto">adb shell</code> without its exit code
+(about 1 in 150 on an API 24 emulator), and adb then exits 255. The script asks
+again in that case only, and goes by a marker in the output everywhere else.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="android-41-to-44-are-parked-and-it-is-not-the-emulators-fault">Android 4.1 to 4.4 are parked, and it is not the emulator’s fault</h3><a class="sl-anchor-link" href="#android-41-to-44-are-parked-and-it-is-not-the-emulators-fault"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Android 4.1 to 4.4 are parked, and it is not the emulator’s fault”</span></a></div>
+<p>All four boot, adb answers, STF’s provider registers the device, and
+<code dir="auto">playwright_ui</code> passes. They stop at <code dir="auto">stf_device_present</code>, because the device
+worker dies in a restart loop with <code dir="auto">Setup had an error TimeoutError</code> before
+anything is written to STF’s devices table. Two different causes, both from
+STF’s own prebuilts rather than from CI:</p>
+<ul>
+<li>
+<p>API 17, 18 and 19 (Android 4.2, 4.3, 4.4) die on minitouch:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/pr-preview/pr-28/_astro/ec.w36nc.css"><script type="module" src="/pr-preview/pr-28/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">minitouch says: "CANNOT LINK EXECUTABLE: cannot locate symbol</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">"__strncpy_chk2" referenced by "/data/local/tmp/minitouch""</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="minitouch says: &#x22;CANNOT LINK EXECUTABLE: cannot locate symbol&#x22;__strncpy_chk2&#x22; referenced by &#x22;/data/local/tmp/minitouch&#x22;&#x22;"><div></div></button></div></figure></div>
+<p><code dir="auto">__strncpy_chk2</code> is a bionic FORTIFY helper that only exists from API 21. The
+binary in <code dir="auto">@devicefarmer/minitouch-prebuilt</code> 1.3.2 references it, so it cannot
+link on 4.x at all, and <code dir="auto">minitouch-nopie</code> and the <code dir="auto">x86_64</code> build reference it
+too. minicap is unaffected: it needs only <code dir="auto">__stack_chk</code>, which is why the
+screen path was fine and only touch broke.</p>
+<p>This is a toolchain artefact, not a source change. 1.3.2 was built with Android
+clang 21; version 1.3.0 of the same package was built with clang 9 and does not
+reference the symbol. Pinning the dependency to 1.3.0 would probably bring 4.2
+to 4.4 back, but it downgrades the touch binary for every device, not just old
+ones, so it is a product decision rather than a CI one.</p>
+</li>
+<li>
+<p>API 16 (Android 4.1) has a second, independent blocker. STFService installs
+and gets its permission granted, then its agent dies immediately:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">java.lang.UnsupportedOperationException: Unsupported singleton</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">android.hardware.display.DisplayManagerGlobal</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">at jp.co.cyberagent.stf.util.InternalApi.getSingleton(InternalApi.java:90)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">at jp.co.cyberagent.stf.MinitouchAgent.getScreenSize(MinitouchAgent.java:78)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="java.lang.UnsupportedOperationException: Unsupported singletonandroid.hardware.display.DisplayManagerGlobal  at jp.co.cyberagent.stf.util.InternalApi.getSingleton(InternalApi.java:90)  at jp.co.cyberagent.stf.MinitouchAgent.getScreenSize(MinitouchAgent.java:78)"><div></div></button></div></figure></div>
+<p><code dir="auto">android.hardware.display.DisplayManagerGlobal</code> was added in API 17, so no
+amount of fixing minitouch reaches this one. It needs a rebuilt STFService.</p>
+</li>
+</ul>
+<p>For the record on the floor below that: the STFService APK shipped by
+<code dir="auto">@devicefarmer/stfservice-prebuilt</code> declares <code dir="auto">minSdkVersion 16</code> (decoded from its
+manifest, version 2.5.6, targetSdk 30) and STF only uses PIE binaries from sdk 16 up (<code dir="auto">pie: sdk.level >= 16</code> in
+<code dir="auto">lib/units/device/support/abi.js</code>), so API 15 and API 10 cannot even install the
+service, although they do have published x86 images that boot. API 20 is 4.4W
+and only ever shipped for wearables.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="minor-versioned-levels-need-current-cmdline-tools">Minor-versioned levels need current cmdline-tools</h3><a class="sl-anchor-link" href="#minor-versioned-levels-need-current-cmdline-tools"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Minor-versioned levels need current cmdline-tools”</span></a></div>
+<p>API 36.1 and all three published API 37 levels, 37.0, 37.1 and 37.2, are in the
+matrix. API 37 was parked for a while, and the cause turned out to be the CI
+image rather than STF or the emulator.</p>
+<p><code dir="auto">ubuntu-24.04</code> ships Android cmdline-tools 12.0, which cannot parse a dotted API
+level. <code dir="auto">avdmanager create avd --package 'system-images;android-37.1;...'</code> exits 0
+and writes the correct <code dir="auto">image.sysdir.1</code>, but sets <code dir="auto">target=android-0</code> instead of
+<code dir="auto">target=android-37.1</code>. That mis-configures gfxstream, the guest is offered
+<code dir="auto">ReadColorBufferDma</code>, and <code dir="auto">mapper.ranchu.so</code> aborts:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Abort message: 'Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma'</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">#03 /vendor/lib64/hw/mapper.ranchu.so  GoldfishMapper::readFromHost(cb_handle_t const&#x26;)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">tid: RegionSampling  >>> /system/bin/surfaceflinger &#x3C;&#x3C;&#x3C;  signal 6 (SIGABRT)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Abort message: &#x27;Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma&#x27;  #03 /vendor/lib64/hw/mapper.ranchu.so  GoldfishMapper::readFromHost(cb_handle_t const&#x26;)tid: RegionSampling  >>> /system/bin/surfaceflinger <<<  signal 6 (SIGABRT)"><div></div></button></div></figure></div>
+<p>SurfaceFlinger then crashloops, <code dir="auto">DisplayEventReceiver.nativeInit</code> fails with
+<code dir="auto">status=-32</code>, <code dir="auto">DisplayManagerGlobal.getInstance()</code> throws, and STFService dies
+reflecting on it. The symptom therefore reads as an STF or STFService bug and is
+not one. Measured before and after, same images, same <code dir="auto">-gpu swiftshader_indirect</code>:</p>
+<table>
+<thead>
+<tr>
+<th>image</th>
+<th>cmdline-tools 12.0</th>
+<th>cmdline-tools 23.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">android-37.0;google_apis</code></td>
+<td>8 aborts, SF started 4x</td>
+<td>0 aborts, SF started once</td>
+</tr>
+<tr>
+<td><code dir="auto">android-37.1;google_apis_ps16k</code></td>
+<td>11 aborts, SF started 5x</td>
+<td>0 aborts, SF started once</td>
+</tr>
+<tr>
+<td><code dir="auto">android-37.2;google_apis_ps16k</code></td>
+<td>11 aborts, SF started 5x</td>
+<td>0 aborts, SF started once</td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">.github/scripts/update-cmdline-tools.sh</code> replaces
+<code dir="auto">$ANDROID_HOME/cmdline-tools/latest</code> in place. It has to be in place:
+android-emulator-runner puts that exact directory on <code dir="auto">PATH</code> and invokes a bare
+<code dir="auto">avdmanager</code>, and <code dir="auto">sdkmanager --install "cmdline-tools;latest"</code> cannot overwrite
+the directory it is running from, so it silently installs to a sibling
+<code dir="auto">cmdline-tools/latest-2</code> that nothing then uses. The update is a no-op for the
+integer levels: API 36 gets <code dir="auto">target=android-36</code> under both 12.0 and 23.0.</p>
+<p>On image paths, the AOSP repo stops at <code dir="auto">android-36;default</code>, so neither 36.1 nor
+any API 37 level has a <code dir="auto">default</code> image. 36.1 and 37.0 publish a plain
+<code dir="auto">google_apis</code> one; from <code dir="auto">37.1</code> on Google publishes only the 16 KB page size
+variant, so those legs use <code dir="auto">google_apis_ps16k</code>. Plain <code dir="auto">android-37</code> does not
+exist. No <code dir="auto">playstore</code> variant is usable here, because they block <code dir="auto">adb root</code>,
+which minitouch needs to open <code dir="auto">/dev/input</code>. <code dir="auto">37.2</code> is additionally published only
+on the <code dir="auto">dev</code> SDK channel, which is why its leg carries <code dir="auto">channel</code>/<code dir="auto">channelId</code>;
+<code dir="auto">--channel</code> is cumulative, so the stable legs are unaffected. The 37.2 beta
+images are deliberately left out: GA supersedes them, and Google prunes beta
+images after GA, which would make the leg self-skip and report green with no
+coverage.</p>
+<p>Upstream: <a href="https://issuetracker.google.com/issues/546200928">https://issuetracker.google.com/issues/546200928</a> (resolved) and
+<a href="https://github.com/actions/runner-images/issues/14484">https://github.com/actions/runner-images/issues/14484</a> (open, so the update is
+still needed on current images).</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="rotation-control-is-dead-on-api-29-and-up-and-no-check-catches-it">Rotation control is dead on API 29 and up, and no check catches it</h3><a class="sl-anchor-link" href="#rotation-control-is-dead-on-api-29-and-up-and-no-check-catches-it"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Rotation control is dead on API 29 and up, and no check catches it”</span></a></div>
+<p>Measured across all 16 legs, not inferred. From API 29 onward each leg’s
+<code dir="auto">logcat.txt</code> carries four hidden-API denials against the rotation entry points
+plus one failed fallback, and API 21 to 28 carry none:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">W/.cyberagent.st: Accessing hidden method</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">Landroid/view/IWindowManager$Stub$Proxy;->freezeRotation(I)V</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">(greylist-max-o, reflection, denied)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">W/System.err: java.lang.NoSuchMethodException:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">android.view.IWindowManager$Stub$Proxy.getRotation []</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">at jp.co.cyberagent.stf.compat.WindowManagerWrapper.getRotation(WindowManagerWrapper.java:66)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">at jp.co.cyberagent.stf.monitor.RotationMonitor.peek(RotationMonitor.java:54)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="W/.cyberagent.st: Accessing hidden method  Landroid/view/IWindowManager$Stub$Proxy;->freezeRotation(I)V  (greylist-max-o, reflection, denied)W/System.err: java.lang.NoSuchMethodException:  android.view.IWindowManager$Stub$Proxy.getRotation []  at jp.co.cyberagent.stf.compat.WindowManagerWrapper.getRotation(WindowManagerWrapper.java:66)  at jp.co.cyberagent.stf.monitor.RotationMonitor.peek(RotationMonitor.java:54)"><div></div></button></div></figure></div>
+<p><code dir="auto">getDefaultDisplayRotation</code>, <code dir="auto">freezeRotation</code> and <code dir="auto">thawRotation</code> are all on the
+blocklist from API 29, and STFService’s fallback to the older <code dir="auto">getRotation</code> name
+does not exist either, so <code dir="auto">RotationMonitor</code> has no way to read rotation and STF’s
+rotate controls cannot set it. On API 28 the same reflection is allowed with a
+greylist warning, which is why the split is exactly 28/29.</p>
+<p>Two things follow, and both are deliberate:</p>
+<ul>
+<li><strong>No layer asserts rotation</strong>, so all 16 legs are green while half of them
+cannot rotate. This is recorded rather than fixed because it needs a rebuilt
+STFService, exactly like the Android 4.1 and API 37 entries above. Adding a
+gating rotation check would turn 8 legs red for a product limitation this
+branch cannot fix, and adding a non-gating one would paint half the column red
+on every run without telling anyone anything new.</li>
+<li><strong>The leg logs cannot show it.</strong> The exception is printed to <code dir="auto">System.err</code>
+inside STFService on the device, so <code dir="auto">stf-local.log</code> records 0 ERR and 0 FTL on
+every leg. <code dir="auto">logcat.txt</code> in the leg’s artifact is the only place it appears,
+which is the reason that file is collected.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-coordinator">The coordinator</h2><a class="sl-anchor-link" href="#the-coordinator"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The coordinator”</span></a></div>
+<p><code dir="auto">.github/workflows/coordinator.yml</code> uses <code dir="auto">stf coordinator</code> the way an Appium client
+does. It runs on pull requests and pushes that touch the coordinator, the automation
+leases or its own scripts, every night, and on demand. It is not part of the report
+and not a required check.</p>
+<p>On an API 36 emulator, <code dir="auto">coordinator-checks.mts</code> starts Appium, a Selenium Grid with
+one relay slot and the coordinator. It then creates a lease with a project token,
+checks which capabilities are refused, opens a session through the lease’s
+<code dir="auto">webdriverUrl</code>, taps an entry in the Settings app, renews the lease, replaces a
+session that Appium has ended, closes one, and releases the lease. A second lease is left to
+expire. After both, STF must offer the device again, without the session, the Appium
+apps and a file left in <code dir="auto">/data/local/tmp</code>.</p>
+<p>The leg does not run <code dir="auto">adb root</code>, because the first release would undo it and start the
+device over. Appium and its driver are pinned by
+<code dir="auto">.github/scripts/appium-grid/package-lock.json</code>, the Grid jar by its checksum in
+<code dir="auto">install-appium-grid.sh</code>. The <code dir="auto">coordinator-logs</code> artifact has the log of each program
+and <code dir="auto">source.xml</code>, the last page source.</p>
+<p>To run it against an emulator, with a built checkout, RethinkDB on its default port,
+Java and adb on the <code dir="auto">PATH</code>, and <code dir="auto">ANDROID_HOME</code> set:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">export</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">APPIUM_GRID_DIR</span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C5E478;--1:#3B61B0">$HOME</span><span style="--0:#ECC48D;--1:#984E4D">/.cache/appium-grid</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">bash</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">.github/scripts/install-appium-grid.sh</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C5E478;--1:#3B61B0">$APPIUM_GRID_DIR</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">bash</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">.github/scripts/coordinator-leg.sh</span><span style="--0:#D6DEEB;--1:#403F53">      </span><span style="--0:#919F9F;--1:#5F636F"># STF_DEVICE_SERIAL picks the emulator</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="export APPIUM_GRID_DIR=&#x22;$HOME/.cache/appium-grid&#x22;bash .github/scripts/install-appium-grid.sh &#x22;$APPIUM_GRID_DIR&#x22;bash .github/scripts/coordinator-leg.sh      # STF_DEVICE_SERIAL picks the emulator"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="running-the-tests-locally">Running the tests locally</h2><a class="sl-anchor-link" href="#running-the-tests-locally"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Running the tests locally”</span></a></div>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">npm</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">ci</span><span style="--0:#D6DEEB;--1:#403F53">                         </span><span style="--0:#919F9F;--1:#5F636F"># the versions in package-lock.json</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">npm</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">test</span><span style="--0:#D6DEEB;--1:#403F53">                       </span><span style="--0:#919F9F;--1:#5F636F"># lint, stf -V, then the mocha specs</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="npm ci                         # the versions in package-lock.jsonnpm test                       # lint, stf -V, then the mocha specs"><div></div></button></div></figure></div>
+<p>Or one tier at a time:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">npm</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">run</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">lint</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">npm</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">run</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">test:unit</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">npm</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">run</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">test:component</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="npm run lintnpm run test:unitnpm run test:component"><div></div></button></div></figure></div>
+<p><code dir="auto">npm test</code> used to run only the lint tasks and <code dir="auto">stf -V</code>, so the mocha specs
+under <code dir="auto">test/</code> existed but <code dir="auto">npm test</code> never ran them and still passed. It now
+runs <code dir="auto">node build.mts test</code> (compile, lint and <code dir="auto">stf -V</code>) and then the mocha
+specs, so it still needs no browser and works anywhere, which is what
+CONTRIBUTING asks of it.</p>
+<p><code dir="auto">test:component</code> is the Vitest tier. It runs in jsdom and needs no browser; CI
+still runs it as its own job so the report shows it as a separate line.</p>
+<p><code dir="auto">package-lock.json</code> is committed, so CI installs with <code dir="auto">npm ci</code> and keys its
+dependency cache on <code dir="auto">package.json</code>, <code dir="auto">package-lock.json</code> and <code dir="auto">.nvmrc</code>. <code dir="auto">npm ci</code>
+fails when <code dir="auto">package.json</code> and the lockfile disagree, so a dependency change
+commits both; <code dir="auto">package.json</code> is in the key so such a change cannot hide behind
+a cache hit. Under <code dir="auto">npm ci</code>, as under <code dir="auto">npm install</code>, <code dir="auto">prepare</code> does not build;
+the jobs compile and bundle in their own steps, and <code dir="auto">npm pack</code> and
+<code dir="auto">npm publish</code> still build through <code dir="auto">prepare</code>. The release workflow and the
+<code dir="auto">Dockerfile</code> also use <code dir="auto">npm ci</code>, and fall back to <code dir="auto">npm install</code> for a tree
+without the lockfile. <code dir="auto">test/playwright</code> has no lockfile; its cache key hashes
+its own <code dir="auto">package.json</code>.</p>
+<p>Every job reads its Node version from <code dir="auto">.nvmrc</code> (26.13.1), which is also what the
+<code dir="auto">Dockerfile</code> and <code dir="auto">.semaphore/semaphore.yml</code> use, so CI tests the runtime the
+project actually ships rather than a second version pinned in the workflow.
+Node 26 ships npm 11.20.0, satisfying npm trusted publishing’s 11.5.1+
+requirement, so the npm publish job in <code dir="auto">release.yml</code> reads <code dir="auto">.nvmrc</code> as well.
+<code dir="auto">engines</code> still allows Node 22.18 and later, so the <code dir="auto">unit-compat</code> job runs the
+unit specs on 22.18.0 and 24 as well.</p>
+<p>For the Playwright suite you need a running <code dir="auto">stf local</code>:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">docker</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">run</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-d</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--name</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">rethinkdb</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-p</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">28015:28015</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">rethinkdb:2.4.2</span></div></div><div class="ec-line"><div class="code"><span style="--0:#919F9F;--1:#5F636F"># optional, for the H.264 screen</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">export</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">STF_SCRCPY_SERVER</span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C5E478;--1:#3B61B0">$HOME</span><span style="--0:#ECC48D;--1:#984E4D">/.cache/scrcpy-server/scrcpy-server.jar</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">bash</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">.github/scripts/fetch-scrcpy-server.sh</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C5E478;--1:#3B61B0">$STF_SCRCPY_SERVER</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">bash</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">.github/scripts/start-stf.sh</span><span style="--0:#D6DEEB;--1:#403F53">            </span><span style="--0:#919F9F;--1:#5F636F"># add a serial to limit it to one device</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">node</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">.github/scripts/stf-devices.mts</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">list</span><span style="--0:#D6DEEB;--1:#403F53">     </span><span style="--0:#919F9F;--1:#5F636F"># what STF thinks it has</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">cd</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">test/playwright</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">npm</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">install</span><span style="--0:#D6DEEB;--1:#403F53"> &#x26;&#x26; </span><span style="--0:#82AAFF;--1:#3B61B0">npx</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">playwright</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">install</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">chromium</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">npx</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">playwright</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">test</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">ui.spec.ts</span><span style="--0:#D6DEEB;--1:#403F53">               </span><span style="--0:#919F9F;--1:#5F636F"># no device needed</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">STF_DEVICE_SERIAL</span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#ECC48D;--1:#3B61B0">emulator-5554</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">npx</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">playwright</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">test</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="docker run -d --name rethinkdb -p 28015:28015 rethinkdb:2.4.2export STF_SCRCPY_SERVER=&#x22;$HOME/.cache/scrcpy-server/scrcpy-server.jar&#x22;bash .github/scripts/fetch-scrcpy-server.sh &#x22;$STF_SCRCPY_SERVER&#x22;bash .github/scripts/start-stf.sh            # add a serial to limit it to one devicenode .github/scripts/stf-devices.mts list     # what STF thinks it hascd test/playwrightnpm install &#x26;&#x26; npx playwright install chromiumnpx playwright test ui.spec.ts               # no device neededSTF_DEVICE_SERIAL=emulator-5554 npx playwright test"><div></div></button></div></figure></div>
+<p><code dir="auto">device.spec.ts</code> skips itself unless <code dir="auto">STF_DEVICE_SERIAL</code> is set. After it, with
+the device free again, <code dir="auto">ADB_ROOT_REQUESTED=1 node .github/scripts/session-checks.mts emulator-5554 http://127.0.0.1:7100 out.json</code>
+runs the Remote ADB and cleanup checks. <code dir="auto">ADB_ROOT_REQUESTED</code> says that
+<code dir="auto">adb root</code> switched adbd to root before the suite; leave it out below API 24.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-report">The report</h2><a class="sl-anchor-link" href="#the-report"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The report”</span></a></div>
+<p>Every job writes a small JSON verdict and uploads it as an artifact; <code dir="auto">report</code>
+downloads them all and renders one table. Matrix legs cannot pass distinct
+outputs to a downstream job (they overwrite each other), so artifacts are the
+only mechanism that works here.</p>
+<p>A job that dies before writing its verdict is reported as failed rather than
+disappearing from the table, which is what <code dir="auto">EXPECTED_TIERS</code> and
+<code dir="auto">EXPECTED_ANDROID_FILE</code> in the <code dir="auto">report</code> job are for.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="flakes">Flakes</h2><a class="sl-anchor-link" href="#flakes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Flakes”</span></a></div>
+<p>Every leg gates the run and the matrix is twenty legs wide, so per-leg flake
+rates multiply: a leg that fails one time in a hundred reds about one run in
+five no matter how healthy STF is. Two different mechanisms deal with that, and
+which one applies depends on whether the emulator was ever reached.</p>
+<p><strong>Before the emulator</strong>, the setup steps retry in place. <code dir="auto">apt-install.sh</code> skips
+packages that are already on the image, caps <code dir="auto">apt-get update</code> at
+<code dir="auto">APT_UPDATE_TIMEOUT</code> seconds (120 by default) because a stalling mirror will
+otherwise spend the whole step budget inside apt’s own retries, and then retries
+the install three times, refreshing the indexes between the tries. <code dir="auto">build</code>
+caches <code dir="auto">test/playwright/node_modules</code> and <code dir="auto">~/.cache/ms-playwright</code> for the
+browser jobs, and <code dir="auto">.github/scripts/install-playwright.sh</code> installs only the
+Chromium binary under <code dir="auto">retry.sh</code> and smoke-tests <code dir="auto">chromium.launch()</code> before
+touching apt at all (routing any missing library packages from
+<code dir="auto">playwright install-deps --dry-run</code> through <code dir="auto">apt-install.sh</code>), because
+<code dir="auto">playwright install --with-deps</code> otherwise runs a bare <code dir="auto">apt-get</code> across every
+leg even when <code dir="auto">ubuntu-24.04</code> already has every shared library Chromium links
+against. The Android SDK packages the
+emulator action needs (platform, emulator, system image) are installed ahead of
+it by <code dir="auto">install-android-sdk.sh</code> under <code dir="auto">retry.sh</code>, because the action downloads
+them once with no retry and a truncated archive from <code dir="auto">dl.google.com</code> would
+otherwise fail the leg before the emulator starts.</p>
+<p><strong>From the emulator on</strong>, each Android matrix leg (and the <code dir="auto">compose</code> AVD leg)
+is retried once. The verdict is derived,
+and if it failed the leg runs a second time from a fresh AVD and the second
+verdict is the one recorded. The gate is the verdict rather than the emulator
+step’s exit status on purpose: <code dir="auto">android-leg.sh</code> never exits non-zero for a test
+failure, so a leg that booted and then lost its minicap stream leaves the step
+green and only the verdict knows it failed.</p>
+<p>A retry is never silent. The leg gets a warning annotation, its verdict details
+end in <code dir="auto">(attempt 2)</code>, and the report prints a <code dir="auto">Retried once after failing</code> line
+naming the leg and how it ended, so a leg that is quietly degrading still shows
+up instead of hiding behind a tick. The first attempt’s logs are kept alongside
+the second’s in the same artifact, as <code dir="auto">stf-logs-attempt-1</code> and
+<code dir="auto">checks-attempt-1.json</code>.</p>
+<p>The retry deliberately does not fire when a step before the emulator failed.
+There is nothing to retry in that case, and the in-step retries above are the
+fix. That case is also worth recognising in the report: an emulator step that
+was <strong>skipped</strong> cannot have timed out booting, so the verdict says the leg never
+got as far as the emulator rather than blaming the boot. Before that distinction
+existed, three runs’ worth of apt timeouts were reported as emulator boot
+failures, which is a good way to spend an afternoon debugging the wrong thing.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="debugging-a-failed-leg">Debugging a failed leg</h2><a class="sl-anchor-link" href="#debugging-a-failed-leg"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Debugging a failed leg”</span></a></div>
+<p>Every leg uploads <code dir="auto">android-logs-api-&#x3C;api>-&#x3C;target></code> containing <code dir="auto">stf local</code>’s
+full stdout, <code dir="auto">logcat</code>, <code dir="auto">getprop</code>, <code dir="auto">dumpsys window</code>, what STF had in its devices
+table, and the Playwright report. Start there rather than with the job log.</p>
+<p>Under <code dir="auto">test-results/playwright/artifacts</code> there are two kinds of video, and they
+answer different questions:</p>
+<ul>
+<li><code dir="auto">session/*.webm</code> is the browser, recorded for the whole device group whether it
+passed or not. It shows the STF web UI, so it tells you what the operator would
+have seen, including whether the device canvas ever painted a frame.</li>
+<li><code dir="auto">device-tap.mp4</code> and <code dir="auto">device-swipe.mp4</code> are <code dir="auto">screenrecord</code> on the device
+itself, running while the browser sends the gesture. They show what the device
+actually did, which is the difference between “STF sent the touch” and “the
+touch landed”. Best effort: an image without a working encoder records nothing
+and the test says so in its log rather than failing.</li>
+</ul>
+<p>The leg turns on <code dir="auto">show_touches</code> before the tests for the sake of that second
+recording. <code dir="auto">screenrecord</code> only encodes what SurfaceFlinger repaints, and a tap on
+the launcher wallpaper repaints nothing, so without it the tap video is a single
+frame of a static screen with no duration. The swipe was always visible because
+the app drawer animates.</p>
+<p>Each touch test also attaches its raw <code dir="auto">getevent</code> capture (<code dir="auto">getevent-tap</code>,
+<code dir="auto">getevent-swipe</code>) to the Playwright report, so a passing touch check can be read
+back as actual <code dir="auto">ABS_MT_*</code> lines instead of being taken on trust. Each capture is
+prefixed with what the raw lines cannot say about themselves:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">aimed at: swipe from 0.5,0.75 to 0.5,0.25</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">device:   /dev/input/event2</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">axis max: x=32767 y=32767</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">y landed: 0.7501 0.6995 0.6499 ... 0.2999 0.2499</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="aimed at: swipe from 0.5,0.75 to 0.5,0.25device:   /dev/input/event2axis max: x=32767 y=32767y landed: 0.7501 0.6995 0.6499 ... 0.2999 0.2499"><div></div></button></div></figure></div>
+<p>That header matters for more than convenience. The gesture is deterministic and
+the touch axes are the same 0..32767 on every image, so the raw captures are
+byte-identical across legs and bind to none of them; the device node and the
+resolved fractions are what tie a capture to the leg that produced it.</p>
+<p>Traces and screenshots are still failure only, since the trace viewer already
+carries per action screenshots and traces are large.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="releasing">Releasing</h2><a class="sl-anchor-link" href="#releasing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Releasing”</span></a></div>
+<p>Releasing takes two dispatches with a pull request between them.</p>
+<ol>
+<li>Run <code dir="auto">Prepare release</code> with the version as input, for example <code dir="auto">3.8.0</code>. It
+bumps <code dir="auto">package.json</code>, sets the Helm chart’s <code dir="auto">appVersion</code> and default image
+tag to the same version, writes the <code dir="auto">CHANGELOG.md</code> section from GitHub’s
+generated notes, and pushes <code dir="auto">release/v3.8.0</code>. It writes nothing to <code dir="auto">master</code>.
+When this changes the chart, the <code dir="auto">Kubernetes</code> check runs on the release pull
+request. That check builds the image from the checkout instead of pulling
+<code dir="auto">devicefarmer/stf:3.8.0</code>, which <code dir="auto">Release</code> has not published yet.</li>
+<li>Open the pull request it links to in the job summary, label it
+<code dir="auto">ignore-for-release</code>, and merge it once the checks pass.</li>
+<li>Run <code dir="auto">Release</code> with the same version. It tags <code dir="auto">v3.8.0</code>, publishes the GitHub
+release, then publishes to npm and pushes the Docker image. Run it right
+after the merge: until it pushes <code dir="auto">devicefarmer/stf:3.8.0</code>, installing the
+chart from <code dir="auto">master</code> with its default image fails to pull.</li>
+</ol>
+<p>The bump lands through a pull request because <code dir="auto">master</code> is protected. A workflow
+holding only <code dir="auto">GITHUB_TOKEN</code> cannot push to it, and having the workflow open the
+pull request itself would not help: a pull request opened with <code dir="auto">GITHUB_TOKEN</code>
+starts no workflow run, so it would arrive with no checks and could never
+satisfy a required check.</p>
+<p>The split is also why the two guards differ. <code dir="auto">Prepare release</code> requires the
+input to be greater than <code dir="auto">package.json</code>, since it is about to do the bump.
+<code dir="auto">Release</code> requires it to be equal, since by then the bump has merged. <code dir="auto">Release</code>
+additionally refuses to run anywhere but the default branch: <code dir="auto">release/v3.8.0</code>
+satisfies the equality check by construction, so without that guard the
+unmerged branch could be tagged and published.</p>
+<p><code dir="auto">Release</code> reads the release body back out of <code dir="auto">CHANGELOG.md</code> rather than
+regenerating it. The changelog and the release then cannot drift, and a
+correction made while reviewing the release pull request reaches both.</p>
+<p>The publish jobs live in <code dir="auto">release.yml</code> alongside the tag rather than in a
+separate workflow keyed on the tag, because a tag pushed with <code dir="auto">GITHUB_TOKEN</code>
+does not start another workflow run. Jobs in the same run are not subject to
+that.</p>
+<p>Renaming <code dir="auto">release.yml</code> breaks npm publishing. npm trusted publishing matches on
+the exact workflow filename, so the name is part of the configuration held on
+npmjs.com. <code dir="auto">prepare-release.yml</code> publishes nothing and can be renamed freely.</p>
+<p>Neither registry uses a stored credential:</p>
+<ul>
+<li>npm authenticates with a trusted publisher, configured on npmjs.com against
+this repository and <code dir="auto">release.yml</code>. The job needs <code dir="auto">id-token: write</code> and no
+<code dir="auto">.npmrc</code>.</li>
+<li>Docker Hub authenticates with an OIDC connection created by an organization
+admin. <code dir="auto">docker/login-action</code> picks it up from the <code dir="auto">DOCKERHUB_OIDC_CONNECTIONID</code>
+repository variable.</li>
+</ul>
+<p><code dir="auto">.semaphore/</code> still builds and tests, but no longer publishes. Both systems
+publishing the same tag would race, and only one can win.</p>
+<p>To keep a pull request out of the release notes and the changelog, label it
+<code dir="auto">ignore-for-release</code>. The release pull request itself should carry that label,
+or the next release’s notes open with the previous version bump.</p></div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/DeviceFarmer/stf/edit/master/doc/ci.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/pr-preview/pr-28/docs/metrics/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Prometheus metrics</span></span></a><a href="/pr-preview/pr-28/docs/translating/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Translating</span></span></a></div></footer><footer class="df-site-footer" aria-label="Project links and license"><div class="df-site-footer__inner"><p class="df-site-footer__copy"><strong>DeviceFarmer</strong> — Open-source device farm for Android and iOS. Licensed under <a href="https://github.com/DeviceFarmer/stf/blob/master/LICENSE">Apache-2.0</a>.</p><nav class="df-site-footer__links" aria-label="Footer navigation"><a href="https://github.com/DeviceFarmer/stf">GitHub (DeviceFarmer/stf)</a><a href="/pr-preview/pr-28/quick-start/">Quick start</a><a href="/pr-preview/pr-28/ecosystem/">Ecosystem</a><a href="/pr-preview/pr-28/news/">Releases</a><a href="/pr-preview/pr-28/community/">Community &amp; security</a><a href="https://github.com/sponsors/koral--">Sponsor</a><a href="/pr-preview/pr-28/atom.xml">Atom</a><a href="/pr-preview/pr-28/feed.json">JSON Feed</a></nav></div></footer></div></div></main></div></div></div></div></body></html>

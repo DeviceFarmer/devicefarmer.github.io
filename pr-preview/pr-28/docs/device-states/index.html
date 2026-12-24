@@ -1,0 +1,569 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Device states | DeviceFarmer</title><link rel="canonical" href="https://devicefarmer.github.io/pr-preview/pr-28/docs/device-states/"/><link rel="sitemap" href="/pr-preview/pr-28/sitemap-index.xml"/><link rel="alternate" type="application/atom+xml" title="DeviceFarmer News &amp; Releases (Atom)" href="https://devicefarmer.github.io/pr-preview/pr-28/atom.xml"/><link rel="alternate" type="application/feed+json" title="DeviceFarmer News &amp; Releases (JSON Feed)" href="https://devicefarmer.github.io/pr-preview/pr-28/feed.json"/><link rel="shortcut icon" href="/pr-preview/pr-28/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.2"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="Device states"/><meta property="og:type" content="article"/><meta property="og:url" content="https://devicefarmer.github.io/pr-preview/pr-28/docs/device-states/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Self-hosted, open-source device farm: control real Android and iOS devices from a browser."/><meta property="og:site_name" content="DeviceFarmer"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Self-hosted, open-source device farm: control real Android and iOS devices from a browser."/><meta name="robots" content="noindex, nofollow"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/pr-preview/pr-28/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/pr-preview/pr-28/_astro/middleware.ChYfWP6V.css"><script type="module" src="/pr-preview/pr-28/_astro/page.BBhK4Yit.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/pr-preview/pr-28/" class="site-title sl-flex" data-astro-cid-6rvad3va><img alt="DeviceFarmer logo" src="/pr-preview/pr-28/_astro/logo-devicefarmer.DYegi_Iu.svg" width="512" height="512" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>DeviceFarmer</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/pr-preview/pr-28/_astro/Search.astro_astro_type_script_index_0_lang.D1_d8Qeh.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj><a href="https://github.com/DeviceFarmer/stf" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){document.querySelectorAll(`starlight-theme-select select`).forEach(t=>{t.value=e}),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="07s6ute" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/quick-start/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Quick start</span></a></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Get started</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/why/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Why STF?</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/docker-compose/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Docker Compose</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/deployment/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Systemd deployment</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Use</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/device-states/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Device states</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/vnc/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>VNC</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/adb-gateway/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>ADB gateway &amp; stc</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Automate</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/api/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>REST API &amp; Swagger</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/coordinator/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Coordinator (Appium / Grid)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/automation-viewer/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Automation viewer</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Platforms</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/ios-provider/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>iOS provider (beta)</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/android-h264-screen/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Android H.264 screen</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Operate</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/metrics/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Prometheus metrics</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/ci/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>CI</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Contribute</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/translating/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Translating</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/docs/credits/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Credits</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/ecosystem/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Ecosystem</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/news/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>News</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-28/community/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Community &amp; support</span></a></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><a href="https://github.com/DeviceFarmer/stf" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#device-fields" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Device fields</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#status-values" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>status values</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#states-in-the-device-list" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>States in the device list</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#disconnected-absent" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Disconnected (absent)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#offline-offline" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Offline (offline)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#unauthorized-unauthorized" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Unauthorized (unauthorized)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#connected-present" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Connected (present)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#preparing-preparing" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Preparing (preparing)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#automated-automation" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Automated (automation)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#using-using" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Using (using)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#busy-busy" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Busy (busy)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#maintenance-maintenance" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Maintenance (maintenance)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#available-available" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Available (available)</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#why-a-device-was-taken-from-you" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Why a device was taken from you</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#reserving-a-device-through-the-api" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Reserving a device through the API</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#ios-devices" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>iOS devices</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#iosphase" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>ios.phase</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#iosreason" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>ios.reason</span></a></li></ul></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/pr-preview/pr-28/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#device-fields" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Device fields</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#status-values" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>status values</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#states-in-the-device-list" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>States in the device list</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#disconnected-absent" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Disconnected (absent)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#offline-offline" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Offline (offline)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#unauthorized-unauthorized" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Unauthorized (unauthorized)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#connected-present" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Connected (present)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#preparing-preparing" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Preparing (preparing)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#automated-automation" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Automated (automation)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#using-using" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Using (using)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#busy-busy" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Busy (busy)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#maintenance-maintenance" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Maintenance (maintenance)</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#available-available" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Available (available)</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#why-a-device-was-taken-from-you" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Why a device was taken from you</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#reserving-a-device-through-the-api" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Reserving a device through the API</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#ios-devices" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>iOS devices</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#iosphase" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>ios.phase</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#iosreason" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>ios.reason</span></a></li></ul></li></ul></nav></starlight-toc><script type="module" src="/pr-preview/pr-28/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>Device states</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><aside aria-label="Changed since the latest release" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>Changed since the latest release</p><div class="starlight-aside__content"><p>These docs follow the <code dir="auto">master</code> branch of STF. This page changed after <a href="https://github.com/DeviceFarmer/stf/releases/tag/v3.11.0">v3.11.0</a>, so parts of it may describe features that are not released yet. See <a href="/pr-preview/pr-28/news/#unreleased">what is not released yet</a> and <a href="https://github.com/DeviceFarmer/stf/commits/master/doc/device-states.md">the page’s history</a>.</p></div></aside>
+<p>STF keeps a few fields for each device. The <a href="/pr-preview/pr-28/docs/api/">REST API</a> returns these fields as they are.
+The web UI combines them into one state, which it shows in the device list.
+This page explains both: what each value means, what causes it and what to do about it.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="device-fields">Device fields</h2><a class="sl-anchor-link" href="#device-fields"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Device fields”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">present</code></td>
+<td>boolean</td>
+<td>A provider sees the device. A device worker does not have to run. See the notes below.</td>
+</tr>
+<tr>
+<td><code dir="auto">status</code></td>
+<td>number</td>
+<td>The <code dir="auto">adb</code> state of the device. See <a href="#status-values"><code dir="auto">status</code> values</a>.</td>
+</tr>
+<tr>
+<td><code dir="auto">ready</code></td>
+<td>boolean</td>
+<td>The device worker finished its setup. The device can be used.</td>
+</tr>
+<tr>
+<td><code dir="auto">owner</code></td>
+<td>object or <code dir="auto">null</code></td>
+<td>The user who holds the device: <code dir="auto">email</code>, <code dir="auto">name</code> and <code dir="auto">group</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">usage</code></td>
+<td>string or <code dir="auto">null</code></td>
+<td><code dir="auto">"automation"</code> when the device was reserved through the API. <code dir="auto">null</code> otherwise, for example when it was reserved in the web UI or through the API with <code dir="auto">"usage": "manual"</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">using</code></td>
+<td>boolean</td>
+<td>The device is held by you. It is computed for each request and not stored.</td>
+</tr>
+<tr>
+<td><code dir="auto">adminAccess</code></td>
+<td>boolean</td>
+<td>You are an administrator and another user holds the device, so you may still control or release it. It is computed for each request and not stored.</td>
+</tr>
+<tr>
+<td><code dir="auto">claimed</code></td>
+<td>boolean</td>
+<td>The device is kept for its last owner while it reboots. It is computed for each request.</td>
+</tr>
+<tr>
+<td><code dir="auto">claimExpiresAt</code></td>
+<td>number or <code dir="auto">null</code></td>
+<td>When the claim ends, in milliseconds since the epoch. <code dir="auto">null</code> when <code dir="auto">claimed</code> is <code dir="auto">false</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">claimedByYou</code></td>
+<td>boolean</td>
+<td>The device is kept for you. Only the user it is kept for sees <code dir="auto">true</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">maintenance</code></td>
+<td>object or <code dir="auto">null</code></td>
+<td>An administrator put the device into maintenance: <code dir="auto">email</code> and <code dir="auto">name</code> of the administrator, <code dir="auto">reason</code>, and <code dir="auto">since</code> in milliseconds since the epoch. See <a href="#maintenance-maintenance">Maintenance</a>.</td>
+</tr>
+<tr>
+<td><code dir="auto">ios</code></td>
+<td>object</td>
+<td>iOS only. The health of the iPhone runtime. See <a href="#ios-devices">iOS devices</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>Notes:</p>
+<ul>
+<li><code dir="auto">present</code> becomes <code dir="auto">true</code> when a provider finds the device, and again when its worker sends a
+heartbeat. Offline, Unauthorized and Connected devices have no worker.
+<code dir="auto">present</code> becomes <code dir="auto">false</code> when the device is unplugged, when its worker stops or when no
+heartbeat arrives within the reaper <code dir="auto">--heartbeat-timeout</code> (30 seconds by default).</li>
+<li><code dir="auto">ready</code> becomes <code dir="auto">false</code> when a provider finds the device and <code dir="auto">true</code> when the device worker
+finishes its setup. It is not reset when the device goes away. Always check <code dir="auto">present</code> first.</li>
+<li>The API returns <code dir="auto">owner</code> as <code dir="auto">null</code> and <code dir="auto">using</code> and <code dir="auto">adminAccess</code> as <code dir="auto">false</code> when <code dir="auto">present</code> is
+<code dir="auto">false</code>, even if the device still has an owner in the database.</li>
+<li><code dir="auto">using</code> does not tell whether someone else holds the device. Use <code dir="auto">owner</code> for that.
+<code dir="auto">using</code> is <code dir="auto">true</code> only for the owner, administrators included. For an administrator,
+<code dir="auto">adminAccess</code> is <code dir="auto">true</code> for every device that another user holds.</li>
+<li><code dir="auto">claimed</code> is <code dir="auto">true</code> for up to 2 minutes after the owner reboots the device with
+<code dir="auto">keepOwnership</code>, or after a device in use disappears or goes offline when the processor runs
+with <code dir="auto">--auto-restore-owner</code>. The 2 minutes start when the reboot is requested, or when the
+device goes away. A device with an automation lease is never claimed. The owner gets the device
+back with the same <code dir="auto">usage</code> and timeout that the reservation had before. While <code dir="auto">claimed</code> is
+<code dir="auto">true</code>, only the user it is kept for can take the device: <strong>Use</strong> in the web UI,
+<code dir="auto">POST /api/v1/user/devices</code>, and a join by ADB key or VNC password all refuse everyone else,
+administrators included. The coordinator refuses the device for everyone, including the
+owner it is kept for. If the owner releases the device before it goes away, for example
+when a requested reboot never happens, the claim ends. See <a href="#busy-busy">Busy</a>.
+Putting the device into maintenance also ends the claim.</li>
+<li><code dir="auto">bookable</code> is not a device field. It is a group class. <code dir="auto">GET /api/v1/devices?target=bookable</code>
+lists the devices whose origin group is a group you subscribe to and whose current group is not
+of class <code dir="auto">standard</code>. It does not check the class of the origin group.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="status-values"><code dir="auto">status</code> values</h2><a class="sl-anchor-link" href="#status-values"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “status values”</span></a></div>
+<p>The provider reads the <code dir="auto">adb</code> state of each device and stores it as a number.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Name</th>
+<th><code dir="auto">adb</code> state</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>offline</td>
+<td><code dir="auto">offline</code>, or any state not listed here, such as <code dir="auto">recovery</code>, <code dir="auto">sideload</code>, <code dir="auto">rescue</code>, <code dir="auto">bootloader</code>, <code dir="auto">host</code> or <code dir="auto">no permissions (...)</code></td>
+<td><code dir="auto">adb</code> sees the device but STF cannot talk to it.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>unauthorized</td>
+<td><code dir="auto">unauthorized</code></td>
+<td>The device has not accepted the <code dir="auto">adb</code> key of the provider.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>online</td>
+<td><code dir="auto">device</code> or <code dir="auto">emulator</code></td>
+<td><code dir="auto">adb</code> can use the device.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>connecting</td>
+<td><code dir="auto">connecting</code></td>
+<td><code dir="auto">adb</code> is still connecting to the device.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>authorizing</td>
+<td><code dir="auto">authorizing</code></td>
+<td><code dir="auto">adb</code> is still checking its key with the device.</td>
+</tr>
+</tbody>
+</table>
+<p>The provider starts a device worker only when the state is <code dir="auto">device</code> or <code dir="auto">emulator</code>. The device
+cannot be used in any other state. STF has no status of its own for the <code dir="auto">adb</code> states that are not
+in the table, so it reports them as offline. The provider logs a warning with the real state.</p>
+<p>Without a worker, the device sends no heartbeat. When an online device changes to any other
+state, the provider stops its worker and marks the device absent. A device that is
+never online is marked
+absent when the heartbeat timeout expires. So the device list shows <strong>Offline</strong> or
+<strong>Unauthorized</strong> only for a short time. After that it shows <strong>Disconnected</strong>. To see the real
+state, run <code dir="auto">adb devices</code> on the provider host.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="states-in-the-device-list">States in the device list</h2><a class="sl-anchor-link" href="#states-in-the-device-list"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “States in the device list”</span></a></div>
+<p>The web UI checks these conditions in order. The first one that matches gives the state.</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Label</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">absent</code></td>
+<td>Disconnected</td>
+<td><code dir="auto">present</code> is <code dir="auto">false</code></td>
+</tr>
+<tr>
+<td><code dir="auto">offline</code></td>
+<td>Offline</td>
+<td><code dir="auto">status</code> is 1</td>
+</tr>
+<tr>
+<td><code dir="auto">unauthorized</code></td>
+<td>Unauthorized</td>
+<td><code dir="auto">status</code> is 2</td>
+</tr>
+<tr>
+<td><code dir="auto">present</code></td>
+<td>Connected</td>
+<td><code dir="auto">status</code> is anything other than 1, 2 or 3</td>
+</tr>
+<tr>
+<td><code dir="auto">preparing</code></td>
+<td>Preparing</td>
+<td><code dir="auto">status</code> is 3 and <code dir="auto">ready</code> is <code dir="auto">false</code></td>
+</tr>
+<tr>
+<td><code dir="auto">automation</code></td>
+<td>Automated</td>
+<td><code dir="auto">owner</code> is set and <code dir="auto">usage</code> is <code dir="auto">"automation"</code></td>
+</tr>
+<tr>
+<td><code dir="auto">using</code></td>
+<td>Using</td>
+<td><code dir="auto">using</code> is <code dir="auto">true</code></td>
+</tr>
+<tr>
+<td><code dir="auto">busy</code></td>
+<td>Busy</td>
+<td><code dir="auto">owner</code> is set</td>
+</tr>
+<tr>
+<td><code dir="auto">maintenance</code></td>
+<td>Maintenance</td>
+<td><code dir="auto">maintenance</code> is set</td>
+</tr>
+<tr>
+<td><code dir="auto">available</code></td>
+<td>Available</td>
+<td>none of the above</td>
+</tr>
+</tbody>
+</table>
+<p>The button in the device list shows <strong>Use</strong> for an available device and <strong>Stop Using</strong> for a
+device you are using. The <a href="/pr-preview/pr-28/docs/metrics/">Prometheus metrics</a> use the same states, except <code dir="auto">using</code>
+and <code dir="auto">automation</code>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="disconnected-absent">Disconnected (<code dir="auto">absent</code>)</h3><a class="sl-anchor-link" href="#disconnected-absent"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Disconnected (absent)”</span></a></div>
+<ul>
+<li><strong>Cause:</strong> the device was unplugged, ran out of power or lost USB debugging. The provider
+stopped or lost its connection. The device left the <code dir="auto">device</code> state in <code dir="auto">adb</code> (see above).</li>
+<li><strong>What to do:</strong> run <code dir="auto">adb devices</code> on the provider host. If the device is not listed, check the
+cable, the hub and the provider process. If it is listed as <code dir="auto">unauthorized</code> or <code dir="auto">offline</code>, follow
+the steps for that state. See also the
+<a href="https://github.com/DeviceFarmer/stf/blob/master/README.md#a-device-that-was-previously-connected-no-longer-shows-up-in-the-list">troubleshooting section</a>
+of the README.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="offline-offline">Offline (<code dir="auto">offline</code>)</h3><a class="sl-anchor-link" href="#offline-offline"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Offline (offline)”</span></a></div>
+<ul>
+<li><strong>Cause:</strong> <code dir="auto">adb</code> lost the connection to the device. Common reasons are a bad cable, a weak USB
+connection, a hub without enough power or a device that is rebooting. A device in an <code dir="auto">adb</code> state
+that STF does not know is shown as Offline too. The provider log tells which state it is.
+Common ones are <code dir="auto">recovery</code>, <code dir="auto">sideload</code>, <code dir="auto">rescue</code> and <code dir="auto">bootloader</code> after the device was rebooted
+into one of these modes, and <code dir="auto">no permissions</code> when the provider user may not open the USB device.</li>
+<li><strong>What to do:</strong> wait a few seconds if the device is rebooting. Otherwise reconnect the device,
+or try another cable, port or hub. Run <code dir="auto">adb devices</code> on the provider host to see the real state.
+Reboot the device into Android if it is in recovery, rescue or bootloader mode, or wait for a
+sideload to finish. For <code dir="auto">no permissions</code> on Linux, add udev rules for the device and make sure
+the provider user can use them (for example through the <code dir="auto">plugdev</code> group), then plug the device
+back in.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="unauthorized-unauthorized">Unauthorized (<code dir="auto">unauthorized</code>)</h3><a class="sl-anchor-link" href="#unauthorized-unauthorized"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Unauthorized (unauthorized)”</span></a></div>
+<ul>
+<li><strong>Cause:</strong> the device did not accept the <code dir="auto">adb</code> key of the provider host. This happens with a new
+device, after USB debugging authorizations were revoked, or when the provider host has a new
+<code dir="auto">adb</code> key.</li>
+<li><strong>What to do:</strong> accept the “Allow USB debugging?” dialog on the device. Select “Always allow from
+this computer”. If the dialog does not appear, unplug and plug the device back in.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="connected-present">Connected (<code dir="auto">present</code>)</h3><a class="sl-anchor-link" href="#connected-present"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Connected (present)”</span></a></div>
+<ul>
+<li><strong>Cause:</strong> <code dir="auto">adb</code> is still connecting to the device or checking its key.</li>
+<li><strong>What to do:</strong> wait. If it does not change, reconnect the device.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="preparing-preparing">Preparing (<code dir="auto">preparing</code>)</h3><a class="sl-anchor-link" href="#preparing-preparing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Preparing (preparing)”</span></a></div>
+<ul>
+<li><strong>Cause:</strong> the device worker is starting. It installs the STF services and starts the screen
+capture. The device becomes available when the worker is ready.</li>
+<li><strong>What to do:</strong> wait. If the device stays in this state, read the provider logs. The provider
+restarts a worker that crashes.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="automated-automation">Automated (<code dir="auto">automation</code>)</h3><a class="sl-anchor-link" href="#automated-automation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Automated (automation)”</span></a></div>
+<ul>
+<li><strong>Cause:</strong> a client reserved the device through the API, for example a test run or the
+<a href="/pr-preview/pr-28/docs/coordinator/">coordinator</a>.</li>
+<li><strong>What to do:</strong> you can watch the device but not control it. Wait until the client releases it.
+An administrator can release it with <strong>Stop Automation</strong>, unless it has an automation lease
+(<code dir="auto">automationLeaseId</code> is set). The coordinator and any API client that passes a <code dir="auto">leaseId</code> create
+one. Such a device is released by the client that holds the lease, when the lease expires or
+when the device goes away.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="using-using">Using (<code dir="auto">using</code>)</h3><a class="sl-anchor-link" href="#using-using"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Using (using)”</span></a></div>
+<ul>
+<li><strong>Cause:</strong> you hold the device.</li>
+<li><strong>What to do:</strong> select <strong>Stop Using</strong> when you are done, so other users can take the device.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="busy-busy">Busy (<code dir="auto">busy</code>)</h3><a class="sl-anchor-link" href="#busy-busy"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Busy (busy)”</span></a></div>
+<ul>
+<li><strong>Cause:</strong> another user holds the device.</li>
+<li><strong>What to do:</strong> wait, or contact the owner. Their name in the list links to their profile.
+A device is released when its owner stops using it, or when it is inactive for longer than its
+timeout. The default timeout is the provider <code dir="auto">--group-timeout</code>, 900 seconds.
+An administrator can still open and control the device, and in admin mode can release it
+from the owner with the <strong>Busy</strong> button, after confirming.</li>
+</ul>
+<p>A device in maintenance that someone holds stays Busy, or Using for its owner, with a wrench icon
+that tells who put it into maintenance and why.</p>
+<p>A <code dir="auto">claimed</code> device kept for another user also shows as Busy, with no owner, for up to 2 minutes
+after it restarts. It stays Busy once its owner gets it back, and turns Available if the claim
+expires first.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="maintenance-maintenance">Maintenance (<code dir="auto">maintenance</code>)</h3><a class="sl-anchor-link" href="#maintenance-maintenance"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Maintenance (maintenance)”</span></a></div>
+<ul>
+<li><strong>Cause:</strong> an administrator put the device into maintenance, for example because it is stuck on
+a system dialog and tests keep failing on it. Hover over the wrench icon to see who did it and why.</li>
+<li><strong>What to do:</strong> use another device, or ask the administrator who flagged it. An administrator
+can still select the device and use it by hand, to fix it.</li>
+</ul>
+<p>Only an administrator can use a device in maintenance, and only by hand: <strong>Use</strong> in the web UI,
+<code dir="auto">POST /api/v1/user/devices</code> with <code dir="auto">"usage": "manual"</code>, and a join by their own ADB key or VNC
+password. These all refuse everyone else. Automation reservations and ADB reservations
+(<code dir="auto">POST /api/v1/user/devices/{serial}/adbReservation</code>, which the ADB tunnel uses) are refused to
+everyone, administrators included, because test runners often use an administrator token. The
+<a href="/pr-preview/pr-28/docs/coordinator/">coordinator</a> skips the device too.</p>
+<p>Whoever holds the device when it is flagged keeps it until they release it. The control page
+tells them that the device is in maintenance. If the device restarts, it is not kept for them:
+<strong>Restart and Keep Device</strong> does not keep it, and the device is not given back after the reboot,
+unless they are an administrator using it by hand.</p>
+<p>To put a device into maintenance, an administrator selects the wrench icon next to the device’s
+status in the device list, then gives a reason. Selecting the icon again ends maintenance. Through the API, use <code dir="auto">PUT /api/v1/devices/{serial}/maintenance</code> with a <code dir="auto">reason</code> and
+<code dir="auto">DELETE /api/v1/devices/{serial}/maintenance</code>. The flag stays when the device is unplugged or the
+provider restarts.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="available-available">Available (<code dir="auto">available</code>)</h3><a class="sl-anchor-link" href="#available-available"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Available (available)”</span></a></div>
+<ul>
+<li><strong>Cause:</strong> the device is ready and nobody holds it.</li>
+<li><strong>What to do:</strong> select <strong>Use</strong>.</li>
+</ul>
+<p>The user a <code dir="auto">claimed</code> device is kept for sees it as Available and can select <strong>Use</strong>, for
+example when the automatic restore did not happen. When the device is ready again, the processor
+gives it back to its owner, and the claim ends. If that fails, the claim stays until it expires.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="why-a-device-was-taken-from-you">Why a device was taken from you</h2><a class="sl-anchor-link" href="#why-a-device-was-taken-from-you"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Why a device was taken from you”</span></a></div>
+<p>When you lose a device on the control page, STF shows the likely reason.</p>
+<table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Message</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">ungroup_request</code></td>
+<td>You (or someone else) kicked the device.</td>
+</tr>
+<tr>
+<td><code dir="auto">owner_change</code></td>
+<td>Someone stole your device.</td>
+</tr>
+<tr>
+<td><code dir="auto">automatic_timeout</code></td>
+<td>Device was kicked by automatic timeout.</td>
+</tr>
+<tr>
+<td><code dir="auto">device_absent</code></td>
+<td>Device is not present anymore for some reason.</td>
+</tr>
+<tr>
+<td><code dir="auto">status_change</code></td>
+<td>Device is present but offline.</td>
+</tr>
+<tr>
+<td><code dir="auto">automation_release</code></td>
+<td>Unknown reason.</td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">automation_release</code> means that the client holding the automation lease released the device. The
+web UI has no message for it, so it shows “Unknown reason.”</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="reserving-a-device-through-the-api">Reserving a device through the API</h2><a class="sl-anchor-link" href="#reserving-a-device-through-the-api"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Reserving a device through the API”</span></a></div>
+<p><code dir="auto">POST /api/v1/user/devices</code> reserves a device only when all of these are true:</p>
+<ul>
+<li><code dir="auto">present</code> is <code dir="auto">true</code></li>
+<li><code dir="auto">ready</code> is <code dir="auto">true</code></li>
+<li><code dir="auto">status</code> is 3</li>
+<li><code dir="auto">owner</code> is <code dir="auto">null</code></li>
+<li><code dir="auto">using</code> is <code dir="auto">false</code></li>
+<li><code dir="auto">claimed</code> is <code dir="auto">false</code>, or <code dir="auto">claimedByYou</code> is <code dir="auto">true</code></li>
+<li><code dir="auto">maintenance</code> is <code dir="auto">null</code>, or you are an administrator and ask for <code dir="auto">"usage": "manual"</code>
+(<code dir="auto">POST /api/v1/user/devices/{serial}/adbReservation</code> refuses a device in maintenance to
+administrators too)</li>
+</ul>
+<p>For a device in maintenance the API answers <code dir="auto">403</code> with “Device is under maintenance”. Otherwise
+it answers <code dir="auto">403</code> with “Device is being used or not available”. Ask for the
+fields you need, for example
+<code dir="auto">GET /api/v1/devices/{serial}?fields=serial,present,status,ready,owner,using,claimed,claimedByYou,maintenance</code>.</p>
+<p>After a reboot through <code dir="auto">POST /api/v1/user/devices/{serial}/reboot</code>, poll the device until
+<code dir="auto">present</code> and <code dir="auto">ready</code> are <code dir="auto">true</code> again.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="ios-devices">iOS devices</h2><a class="sl-anchor-link" href="#ios-devices"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “iOS devices”</span></a></div>
+<p>The <a href="/pr-preview/pr-28/docs/ios-provider/">iOS provider</a> registers an iPhone only when its runtime is ready.
+A registered iPhone always has <code dir="auto">status</code> 3, so it never shows as Offline or Unauthorized.
+When the runtime stops being ready, the provider marks the iPhone absent. An iPhone that was
+never ready has no device record yet.</p>
+<p>The <code dir="auto">ios</code> field tells what the runtime is doing. It keeps updating while the iPhone is absent,
+so it tells why the iPhone is gone. The web UI shows the reason as a badge on the device and in
+the <strong>iPhone status</strong> card when the reason is not <code dir="auto">ready</code>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="iosphase"><code dir="auto">ios.phase</code></h3><a class="sl-anchor-link" href="#iosphase"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “ios.phase”</span></a></div>
+<p>The runtime goes through these phases in order. When a phase fails, <code dir="auto">phase</code> stays at that step
+and <code dir="auto">reason</code> tells what went wrong. The runtime then retries from the start.</p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">checking_usb</code></td>
+<td>Looking for the iPhone on USB.</td>
+</tr>
+<tr>
+<td><code dir="auto">pairing</code></td>
+<td>Reading device information. This needs a trusted pairing.</td>
+</tr>
+<tr>
+<td><code dir="auto">tunnel</code></td>
+<td>Waiting for the USB tunnel.</td>
+</tr>
+<tr>
+<td><code dir="auto">mounting</code></td>
+<td>Mounting the developer disk image.</td>
+</tr>
+<tr>
+<td><code dir="auto">wda</code></td>
+<td>Starting WebDriverAgent (WDA).</td>
+</tr>
+<tr>
+<td><code dir="auto">session</code></td>
+<td>Opening a WDA session.</td>
+</tr>
+<tr>
+<td><code dir="auto">ready</code></td>
+<td>The iPhone can be used. <code dir="auto">reason</code> can still carry a warning.</td>
+</tr>
+<tr>
+<td><code dir="auto">recovering</code></td>
+<td>The WDA session could not be restored, or a restart or power off was accepted. The runtime starts again.</td>
+</tr>
+<tr>
+<td><code dir="auto">stopped</code></td>
+<td>The runtime stopped.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="iosreason"><code dir="auto">ios.reason</code></h3><a class="sl-anchor-link" href="#iosreason"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “ios.reason”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Meaning and what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">ready</code></td>
+<td>No problem.</td>
+</tr>
+<tr>
+<td><code dir="auto">disconnected</code></td>
+<td>The iPhone is not on USB. Connect it.</td>
+</tr>
+<tr>
+<td><code dir="auto">trust_required</code></td>
+<td>Unlock the iPhone and confirm Trust This Computer.</td>
+</tr>
+<tr>
+<td><code dir="auto">locked</code></td>
+<td>The iPhone is locked. It stays present. Open control and use <strong>Unlock screen</strong>.</td>
+</tr>
+<tr>
+<td><code dir="auto">passcode_required</code></td>
+<td>WDA could not start an XCTest session, usually because the iPhone was restarted and iOS asks for the passcode before it allows UI automation. Enter the passcode on the phone; the runtime recovers on its own.</td>
+</tr>
+<tr>
+<td><code dir="auto">developer_mode_required</code></td>
+<td>Enable Developer Mode in Settings, Privacy &#x26; Security.</td>
+</tr>
+<tr>
+<td><code dir="auto">wda_missing</code></td>
+<td>Install the signed WDA runner on the iPhone.</td>
+</tr>
+<tr>
+<td><code dir="auto">wda_profile_expired</code></td>
+<td>The WDA profile expired. Rebuild and reinstall WDA.</td>
+</tr>
+<tr>
+<td><code dir="auto">wda_profile_expiring</code></td>
+<td>The WDA profile expires within 48 hours. Prepare a newly signed WDA.</td>
+</tr>
+<tr>
+<td><code dir="auto">wda_profile_unknown</code></td>
+<td>The WDA signing profile could not be identified.</td>
+</tr>
+<tr>
+<td><code dir="auto">tunnel_unavailable</code></td>
+<td>The USB tunnel is not available yet.</td>
+</tr>
+<tr>
+<td><code dir="auto">image_mount_failed</code></td>
+<td>The developer disk image could not be mounted.</td>
+</tr>
+<tr>
+<td><code dir="auto">wda_unavailable</code></td>
+<td>WDA is restarting. Check that the iPhone is unlocked and trusts the developer.</td>
+</tr>
+<tr>
+<td><code dir="auto">recovering</code></td>
+<td>The runtime is preparing the iPhone, for example after an accepted restart or power off. Wait.</td>
+</tr>
+<tr>
+<td><code dir="auto">provider_unavailable</code></td>
+<td>The runtime is stopped or cannot be reached.</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="/pr-preview/pr-28/docs/ios-provider/#health-signing-and-recovery">Health, signing and recovery</a> for how to renew
+WDA.</p></div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/DeviceFarmer/stf/edit/master/doc/device-states.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/pr-preview/pr-28/docs/deployment/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Systemd deployment</span></span></a><a href="/pr-preview/pr-28/docs/vnc/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>VNC</span></span></a></div></footer><footer class="df-site-footer" aria-label="Project links and license"><div class="df-site-footer__inner"><p class="df-site-footer__copy"><strong>DeviceFarmer</strong> — Open-source device farm for Android and iOS. Licensed under <a href="https://github.com/DeviceFarmer/stf/blob/master/LICENSE">Apache-2.0</a>.</p><nav class="df-site-footer__links" aria-label="Footer navigation"><a href="https://github.com/DeviceFarmer/stf">GitHub (DeviceFarmer/stf)</a><a href="/pr-preview/pr-28/quick-start/">Quick start</a><a href="/pr-preview/pr-28/ecosystem/">Ecosystem</a><a href="/pr-preview/pr-28/news/">Releases</a><a href="/pr-preview/pr-28/community/">Community &amp; security</a><a href="https://github.com/sponsors/koral--">Sponsor</a><a href="/pr-preview/pr-28/atom.xml">Atom</a><a href="/pr-preview/pr-28/feed.json">JSON Feed</a></nav></div></footer></div></div></main></div></div></div></div></body></html>
