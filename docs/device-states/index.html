@@ -138,7 +138,8 @@ heartbeat. Offline, Unauthorized and Connected devices have no worker.
 <code dir="auto">present</code> becomes <code dir="auto">false</code> when the device is unplugged, when its worker stops or when no
 heartbeat arrives within the reaper <code dir="auto">--heartbeat-timeout</code> (30 seconds by default).</li>
 <li><code dir="auto">ready</code> becomes <code dir="auto">false</code> when a provider finds the device and <code dir="auto">true</code> when the device worker
-finishes its setup. It is not reset when the device goes away. Always check <code dir="auto">present</code> first.</li>
+finishes its setup. It is not reset when the device goes away, or when its worker ends. Always
+check <code dir="auto">present</code> and <code dir="auto">status</code> too.</li>
 <li>The API returns <code dir="auto">owner</code> as <code dir="auto">null</code> and <code dir="auto">using</code> and <code dir="auto">adminAccess</code> as <code dir="auto">false</code> when <code dir="auto">present</code> is
 <code dir="auto">false</code>, even if the device still has an owner in the database.</li>
 <li><code dir="auto">using</code> does not tell whether someone else holds the device. Use <code dir="auto">owner</code> for that.
@@ -155,6 +156,12 @@ administrators included. The coordinator refuses the device for everyone, includ
 owner it is kept for. If the owner releases the device before it goes away, for example
 when a requested reboot never happens, the claim ends. See <a href="#busy-busy">Busy</a>.
 Putting the device into maintenance also ends the claim.</li>
+<li>With <code dir="auto">--auto-restore-owner</code>, the owner also gets the device back when the device worker crashes or
+is killed, with everything the session left on it. The device stays reserved until the next worker
+is ready. A release asked for meanwhile counts: the API may answer <code dir="auto">504</code>, but the device is cleaned
+up and becomes available. The same happens when no worker is ready for 2 minutes (unless the provider
+runs with <code dir="auto">--no-cleanup</code>), or when the worker crashes more than 3 times in 10 minutes while the
+same user has the device, as something in the session may be the cause.</li>
 <li><code dir="auto">bookable</code> is not a device field. It is a group class. <code dir="auto">GET /api/v1/devices?target=bookable</code>
 lists the devices whose origin group is a group you subscribe to and whose current group is not
 of class <code dir="auto">standard</code>. It does not check the class of the origin group.</li>
@@ -193,7 +200,7 @@ of class <code dir="auto">standard</code>. It does not check the class of the or
 <td>4</td>
 <td>connecting</td>
 <td><code dir="auto">connecting</code></td>
-<td><code dir="auto">adb</code> is still connecting to the device.</td>
+<td><code dir="auto">adb</code> is still connecting to the device, or the device waits for a <a href="#connected-present">new worker or a cleanup</a>.</td>
 </tr>
 <tr>
 <td>5</td>
@@ -312,8 +319,9 @@ this computer”. If the dialog does not appear, unplug and plug the device back
 </ul>
 <div class="sl-heading-wrapper level-h3"><h3 id="connected-present">Connected (<code dir="auto">present</code>)</h3><a class="sl-anchor-link" href="#connected-present"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Connected (present)”</span></a></div>
 <ul>
-<li><strong>Cause:</strong> <code dir="auto">adb</code> is still connecting to the device or checking its key.</li>
-<li><strong>What to do:</strong> wait. If it does not change, reconnect the device.</li>
+<li><strong>Cause:</strong> <code dir="auto">adb</code> is still connecting to the device or checking its key. Or the device worker ended
+and the next one is not ready yet, or STF still cleans up after a session that was cut off.</li>
+<li><strong>What to do:</strong> wait. If it does not change, read the provider logs and reconnect the device.</li>
 </ul>
 <div class="sl-heading-wrapper level-h3"><h3 id="preparing-preparing">Preparing (<code dir="auto">preparing</code>)</h3><a class="sl-anchor-link" href="#preparing-preparing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Preparing (preparing)”</span></a></div>
 <ul>
