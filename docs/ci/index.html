@@ -121,6 +121,12 @@ then allows 10 seconds for QEMU to exit before sending SIGTERM and another
 within another 5 seconds and preserves the test script’s exit status. This
 prevents an emulator that acknowledges shutdown but stays alive from holding
 the action open until its 50 minute step timeout.</p>
+<p>The boot limit of the emulator action counts its tries to read <code dir="auto">sys.boot_completed</code>,
+so it never ends when adb waits for ever in one of them. The action therefore starts
+<code dir="auto">.github/scripts/boot-watchdog.sh</code> before the emulator. If the test script has not
+started 2 minutes after the boot limit, that stops the emulator and the action, and the
+attempt ends as after a boot timeout. It says so in the log of the step and in
+<code dir="auto">boot-watchdog.txt</code>. Once the test script has started, it does nothing.</p>
 <p>The adb calls of these scripts have a time limit, because adbd can stop answering
 when it restarts, and adb would then wait for ever.</p>
 <p>Legs come from <code dir="auto">.github/android-matrix.json</code>. To add or change one, edit that
@@ -528,6 +534,13 @@ failures, which is a good way to spend an afternoon debugging the wrong thing.</
 <p>Every leg uploads <code dir="auto">android-logs-api-&#x3C;api>-&#x3C;target></code> containing <code dir="auto">stf local</code>’s
 full stdout, <code dir="auto">logcat</code>, <code dir="auto">getprop</code>, <code dir="auto">dumpsys window</code>, what STF had in its devices
 table, and the Playwright report. Start there rather than with the job log.</p>
+<p>The adbd of the Android 8.1 image sometimes hangs after <code dir="auto">adb root</code>, and then nothing
+reaches the device through adb. That leg therefore has a shell on the serial console
+(<code dir="auto">shell_port</code> in <code dir="auto">android-matrix.json</code>). If a check failed and adb gets no answer,
+<code dir="auto">hung-adbd.txt</code> has what that shell says: the threads of adbd with their stacks, its
+open files, the kernel log and logcat. It also lists who has <code dir="auto">/dev/goldfish_pipe</code> open.
+A process that an earlier adbd started and that outlived it, so any that is not a
+service or an app, keeps the new adbd from connecting to the emulator.</p>
 <p>Under <code dir="auto">test-results/playwright/artifacts</code> there are two kinds of video, and they
 answer different questions:</p>
 <ul>
