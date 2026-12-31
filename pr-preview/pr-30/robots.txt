@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /pr-preview/
-
-Sitemap: https://devicefarmer.github.io/sitemap-index.xml
